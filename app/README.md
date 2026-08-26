@@ -40,6 +40,8 @@ analysis/                           derived, delete and rebuild at any time
     trials.csv
     shots.csv
     targets.csv
+    mouse/          the per-frame input trace, one file per run
+      <run_id>.csv
   _discarded/<scenario>/<person>/   runs the player answered "No" to
   _pending/<scenario>/<person>/     runs whose submit answer could not be read
   _index/
@@ -126,6 +128,39 @@ for run in result.runs:
 `analyse` returns a `MetricSet` with `runs`, `trials`, `shots`, `targets` and
 `sessions` as lists of dicts. It writes nothing -- where rows go is the
 exporter's decision, not the engine's.
+
+## The mouse trace
+
+`mouse/<run_id>.csv` is the raw input record: one row per rendered frame, about
+16k-26k rows and ~2.5 MB per 60 s run. It is kept in its own folder, one file
+per run rather than merged, because merging it would produce a file nobody can
+open and rewriting that file on every export would dominate the run time. Rows
+are lean -- the filename is the run id, so it is not repeated 26,000 times.
+
+FPSci does not log mouse counts; it logs where you were aiming, per frame.
+Physical travel is reconstructed from that:
+
+```
+mm     = angular movement (deg) / (deg per mm)
+counts = mm * dpi / 25.4
+```
+
+Sensitivity comes from the `Users` row. `cmp360` wins over the configured
+`mouse_deg_per_mm`, because FPSci computes it from the sensitivity actually in
+force. On the reference setup they agree: 30 cm/360 = 0.833 mm/deg = 1.2 deg/mm.
+
+**This is a reconstruction, not a capture.** It is sampled at the frame rate,
+so movement finer than a frame is invisible, and roughly **47% of frames repeat
+the previous reading exactly** because the render loop outruns the mouse.
+`mouse_static_frame_pct` on the run row reports that share, so nobody reads
+those zeros as the player holding still. It is the true aim trajectory; it is
+an estimate of the hand.
+
+Run rows gain `mouse_samples`, `mouse_path_deg`, `mouse_path_mm`,
+`mouse_path_cm`, `mouse_peak_dps` and `mouse_static_frame_pct`. Everything else
+is byte-identical whether the trace is requested or not -- `analyse()` takes
+`with_mouse=False` by default, so the golden test and the heart-rate join pay
+nothing for it.
 
 ## The warm-up label
 

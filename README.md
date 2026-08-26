@@ -64,6 +64,8 @@ analysis/
     trials.csv
     shots.csv       per shot: aim, nearest target, angular error
     targets.csv
+    mouse/          per-frame input trace, one file per run
+
   _discarded/       runs the player answered "No" to
   _pending/         runs whose submit answer could not be read
   _index/
@@ -97,7 +99,7 @@ Modelled on Aim Labs tasks, defined in `FPSci-bin/experimentconfig.Any`:
 ## Tests
 
 ```
-python app/tests/run_all.py                    the harness
+python app/tests/run_all.py                    the harness (5 suites)
 python sensors/tests/test_protocol.py          decoding, clock, HRV
 python sensors/tests/test_end_to_end.py        a synthetic session, joined
 python sensors/tests/test_multi_db.py          one sitting, several databases

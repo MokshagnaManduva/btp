@@ -21,6 +21,7 @@ TESTS = [
     ("export", "test_export.py", "every routing path, in a throwaway tree"),
     ("launcher", "test_launcher.py", "preflight, generated configs, sittings, watcher"),
     ("warmup", "test_warmup_anchor.py", "condition labelling, and rebuild safety"),
+    ("mouse", "test_mouse.py", "the per-frame input trace and its physics"),
 ]
 
 

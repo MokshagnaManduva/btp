@@ -52,6 +52,17 @@ STUBS_DIRNAME = "_stubs"
 
 GRAINS = ("runs", "trials", "shots", "targets")
 
+#: The per-frame input trace goes in its own folder, one file per run rather
+#: than merged. It is tens of thousands of rows per run -- merging it would
+#: make a file nobody can open, and rewriting that file on every export would
+#: dominate the run time. Rows are kept lean: the filename is the run id, so
+#: it is not repeated on all 26,000 of them.
+MOUSE_DIR = "mouse"
+
+MOUSE_COLUMNS = ("trial_id", "trial_index", "t_rel_s", "dt_s", "state",
+                 "event", "target_id", "az_deg", "el_deg", "d_az_deg",
+                 "d_el_deg", "d_deg", "speed_dps", "mouse_mm", "mouse_counts")
+
 #: The scenarios, defined once here and imported by the launcher. Used to name
 #: the directories a rebuild is allowed to delete, and to check the config.
 SCENARIOS = ("gridshot", "flicks", "microadjust", "tracking")
@@ -320,6 +331,24 @@ def warmup_for(sittings, name, t_start):
 # Export
 # --------------------------------------------------------------------------
 
+def write_mouse_trace(out_dir, run_id, rows, dry_run=False):
+    """One file per run, overwritten wholesale. Returns the row count."""
+    if not rows:
+        return 0
+    if dry_run:
+        return len(rows)
+    directory = os.path.join(out_dir, MOUSE_DIR)
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, run_id + ".csv")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=MOUSE_COLUMNS, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: ("" if r.get(k) is None else r.get(k))
+                        for k in MOUSE_COLUMNS})
+    return len(rows)
+
+
 def destination(analysis_dir, submitted, scenario, slug):
     if submitted == "yes":
         base = analysis_dir
@@ -348,7 +377,7 @@ def stamp(rows, ident):
 
 def export_run(info, analysis_dir, reg, sittings, counters, dry_run=False):
     """Derive one database and write its rows to the right place."""
-    result = analyse([info["path"]])
+    result = analyse([info["path"]], with_mouse=True)
     if not result.runs:
         for res in result.databases:
             res.close()
@@ -398,6 +427,8 @@ def export_run(info, analysis_dir, reg, sittings, counters, dry_run=False):
     for grain in GRAINS:
         upsert_csv(os.path.join(out_dir, grain + ".csv"), grains[grain],
                    grain, dry_run=dry_run)
+    n_mouse = write_mouse_trace(out_dir, info["stem"], result.mouse,
+                                dry_run=dry_run)
 
     run_row = dict(ident)
     head = result.runs[0]
@@ -411,6 +442,10 @@ def export_run(info, analysis_dir, reg, sittings, counters, dry_run=False):
         "accuracy_pct": head.get("accuracy_pct"),
         "kills_per_second": head.get("kills_per_second"),
         "task_time_s": head.get("task_time_s"),
+        "mouse_samples": n_mouse,
+        "mouse_path_deg": head.get("mouse_path_deg"),
+        "mouse_path_cm": head.get("mouse_path_cm"),
+        "mouse_peak_dps": head.get("mouse_peak_dps"),
         "db": os.path.relpath(info["path"], ROOT).replace(os.sep, "/"),
         "exported_to": os.path.relpath(out_dir, ROOT).replace(os.sep, "/"),
     })
@@ -529,8 +564,9 @@ def run_export(results=RESULTS, analysis=ANALYSIS, rebuild=False,
             log("  [warn] %s: no runs derived, skipped" % info["stem"])
             continue
         summary["exported"].append(row)
-        log("  %-10s %-46s -> %s" % (info["submitted"], info["stem"],
-                                     row["exported_to"]))
+        log("  %-10s %-46s -> %s  (%s mouse samples)"
+            % (info["submitted"], info["stem"], row["exported_to"],
+               row.get("mouse_samples") or 0))
 
     if summary["exported"] and not dry_run:
         upsert_csv(index_path, summary["exported"], "runs")
