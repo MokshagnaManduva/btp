@@ -35,6 +35,7 @@ if HERE not in sys.path:
 
 import synthetic                                   # noqa: E402
 from export import slugify                         # noqa: E402
+from fpsci_metrics.questions import ANY_STRINGS    # noqa: E402
 
 _failures = []
 
@@ -108,6 +109,31 @@ def strip_answer(path, garble=False):
     con.close()
 
 
+def set_answer(path, answer):
+    """Make a copy look like a run the player answered ``answer`` to.
+
+    Goes through presented_responses -> response_array by index rather than
+    writing the literal word, because ``response`` holds the label as it was
+    displayed ("No (N)"), not the option text. Writing "No" directly would
+    produce a row the exporter correctly refuses to read, and the test would
+    pass for the wrong reason.
+    """
+    con = sqlite3.connect(path)
+    con.row_factory = sqlite3.Row
+    row = con.execute("select * from Questions where question like '%Submit%' "
+                      "limit 1").fetchone()
+    if row is None:
+        con.close()
+        raise SystemExit("no submit question to rewrite")
+    shown = ANY_STRINGS.findall(row["presented_responses"] or "")
+    clean = ANY_STRINGS.findall(row["response_array"] or "")
+    label = shown[clean.index(answer)] if answer in clean and len(shown) == len(clean) else answer
+    con.execute("update Questions set response = ? where question like '%Submit%'",
+                (label,))
+    con.commit()
+    con.close()
+
+
 def session_window(path):
     con = sqlite3.connect(path)
     row = con.execute("select min(start_time), max(end_time) from Sessions").fetchone()
@@ -156,6 +182,12 @@ def main():
         shutil.copy2(sources[0], garbled)
         strip_answer(garbled, garble=True)
 
+        # Also synthesised: whether anyone has ever answered "No" for real is
+        # not something a routing test should depend on.
+        discarded = os.path.join(results, "discarded_" + os.path.basename(sources[0]))
+        shutil.copy2(sources[0], discarded)
+        set_answer(discarded, "No")
+
         # A sitting covering everything, to prove the warm-up join. It lives
         # outside analysis/ because it is recorded, not derived -- keeping it
         # inside meant --rebuild once deleted it. The name is left blank so it
@@ -179,7 +211,7 @@ def main():
 
         # Derived, not hardcoded: the source folder grows every time a real
         # sitting is played, and a test that assumes a count goes stale.
-        expected = len(sources) + 2          # + the two synthesised cases
+        expected = len(sources) + 3          # + the three synthesised cases
         check(len(index) == expected, "every run reached the ledger",
               "%d rows, expected %d" % (len(index), expected))
         check(len(by_state.get("yes", [])) >= 1, "a submitted run was routed")
@@ -207,8 +239,19 @@ def main():
               "warm-up joined from the sitting manifest",
               "{%s}" % ", ".join(sorted({r["warmup"] for r in index})))
 
-        check(all(r["participant"] == "P01" for r in index),
-              "one person got one stable code")
+        # Not "everyone is P01": a second participant joining the study is
+        # normal and used to fail this outright. What must hold is that the
+        # name <-> code mapping is one-to-one.
+        codes_by_name = {}
+        for r in index:
+            codes_by_name.setdefault(r["name"], set()).add(r["participant"])
+        split = [n for n, c in codes_by_name.items() if len(c) != 1]
+        assigned = [next(iter(c)) for c in codes_by_name.values()]
+        check(not split and len(set(assigned)) == len(assigned),
+              "each person got exactly one stable code, and no code is shared",
+              "%d people: %s" % (len(codes_by_name),
+                                 ", ".join("%s=%s" % (n, "/".join(sorted(c)))
+                                           for n, c in sorted(codes_by_name.items()))))
 
         nums = sorted(int(r["run_number"]) for r in index)
         check(nums == list(range(1, expected + 1)),

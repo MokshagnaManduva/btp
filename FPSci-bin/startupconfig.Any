@@ -12,7 +12,17 @@
     
     "developerMode": false, 
     "experimentList": [ ], 
-    "fullscreen": true, 
+    // Windowed on purpose. In fullscreen-exclusive mode Windows does not
+    // composite the OS cursor over the GL surface, so the pointer is live
+    // but invisible -- menu clicks land on whatever is under it, which read
+    // as "the menu always picks the first entry". FPSci is already in
+    // MOUSE_CURSOR mode for menus and questions (FPSciApp.cpp:509); the
+    // cursor simply never gets drawn.
+    //
+    // windowSize must be set: the built-in default is 1920x980
+    // (StartupConfig.h:35), which is larger than this 1536x864 display.
+    "fullscreen": false, 
+    "windowSize": Vector2(1440, 810), 
     "jsonAnyOutput": true, 
     "waypointEditorMode": false
 } 

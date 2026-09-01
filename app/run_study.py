@@ -59,6 +59,27 @@ REPEAT_QUOTA = 50
 DEFAULT_DPI = 800
 DEFAULT_DEG_PER_MM = 1.2
 
+# Reticle. Study-wide on purpose, not a per-participant preference: the
+# crosshair is part of the visual task, so two people aiming with different
+# ones are not producing comparable data.
+#
+# FPSci's built-in default is index 39 (UserConfig.h:7) -- a hairline ring, and
+# effectively invisible in play. It went unnoticed because this file is
+# regenerated from the registry on every launch, so editing userconfig.Any by
+# hand does not survive: the setting has to be written here or not at all.
+#
+# Scale and colour are each a [min, max] pair that FPSci interpolates across
+# the weapon cooldown (FPSciGraphics.cpp:289). Both entries equal means a
+# crosshair that does not pulse when you fire.
+#
+# These values are FPSci's own defaults, pinned rather than changed: the
+# crosshair is part of the visual task, so it is worth having the study
+# state it explicitly instead of inheriting whatever a future build ships.
+RETICLE_INDEX = 39
+RETICLE_SCALE = (1.0, 1.0)
+RETICLE_COLOR = (1.0, 0.0, 0.0, 1.0)      # opaque red
+RETICLE_CHANGE_TIME = 0.3
+
 #: A database is considered finished once FPSci has moved on to another one and
 #: its size has stopped changing for this long.
 SETTLE_S = 4.0
@@ -183,7 +204,8 @@ def write_user_status(current, participants, path=USER_STATUS):
 
 
 def write_user_config(participants, path=USER_CONFIG):
-    """Regenerate userconfig.Any from the registry, keeping mouse settings."""
+    """Regenerate userconfig.Any: mouse settings per person, reticle study-wide."""
+    colour = "Color4(%s, %s, %s, %s)" % RETICLE_COLOR
     users = []
     for name, entry in participants.items():
         dpi = entry.get("mouse_dpi") or DEFAULT_DPI
@@ -191,7 +213,11 @@ def write_user_config(participants, path=USER_CONFIG):
         users.append('        {' + chr(10)
                      + '            "id": "%s",' % name + chr(10)
                      + '            "mouseDPI": %s,' % dpi + chr(10)
-                     + '            "mouseDegPerMillimeter": %s' % dmm + chr(10)
+                     + '            "mouseDegPerMillimeter": %s,' % dmm + chr(10)
+                     + '            "reticleIndex": %s,' % RETICLE_INDEX + chr(10)
+                     + '            "reticleScale": [%s, %s],' % RETICLE_SCALE + chr(10)
+                     + '            "reticleColor": [%s, %s],' % (colour, colour) + chr(10)
+                     + '            "reticleChangeTime": %s' % RETICLE_CHANGE_TIME + chr(10)
                      + '        }')
     body = ('{' + chr(10)
             + '    "settingsVersion": 1,' + chr(10)

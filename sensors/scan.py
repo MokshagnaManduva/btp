@@ -71,7 +71,22 @@ async def show_settings(device_id: str, timeout: float) -> int:
             if resp is not None:
                 responses.put_nowait(resp)
 
-        await client.start_notify(p.PMD_CONTROL, on_control)
+        # Windows blocks PMD until the strap is bonded to the OS. Pairing is
+        # idempotent, so just ask; if it is still refused, say what that means
+        # rather than dying in a traceback.
+        try:
+            await client.pair()
+        except Exception:
+            pass
+        try:
+            await client.start_notify(p.PMD_CONTROL, on_control)
+        except Exception as exc:
+            print("")
+            print("  PMD (raw ECG / accelerometer) refused: %s" % exc)
+            print("  Heart rate and RR would still record. If that says "
+                  "Insufficient Authentication, pair the strap in Windows "
+                  "Bluetooth settings.")
+            return 1
         try:
             features = bytes(await client.read_gatt_char(p.PMD_CONTROL))
             print("  %-10s %s" % ("pmd feat", features.hex()))

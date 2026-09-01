@@ -608,7 +608,14 @@ def run(session_dir: str, db_path, out_dir: str, baseline_s: float,
         return 2
     print("Overlap         : %.1f s" % overlap["overlap_s"])
 
-    warmups = fpsci_export.load_sittings(fpsci_export.ANALYSIS)
+    # No argument: the exporter owns where the sitting log lives. Naming the
+    # directory here is what broke this once -- sittings.csv moved out of
+    # analysis/ (which --rebuild deletes) and this call kept reading the old
+    # path, silently blanking the warm-up on every joined row.
+    warmups = fpsci_export.load_sittings()
+    if not warmups:
+        print("Warm-up         : no sitting log at %s -- rows will have no "
+              "condition" % fpsci_export.sittings_path())
 
     baseline = compute_baseline(polar, fpsci["trials"], baseline_s)
     if baseline.get("available"):

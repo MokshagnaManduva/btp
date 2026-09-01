@@ -129,9 +129,13 @@ connected to something else — the H10 accepts very few simultaneous connection
 so close Polar Flow / Polar Beat first.
 
 **ECG fails to start but heart rate works.** The recorder keeps going and notes
-it in `session.json` under `errors`. Usual cause: the strap is in a charger, or
-another app holds the PMD stream. `python scan.py --settings` shows what the
-sensor will actually offer.
+it in `session.json` under `errors`. On Windows the usual cause is bonding: raw
+ECG and accelerometer live behind the PMD service, which the OS refuses with
+*Insufficient Authentication* until the strap is paired. The recorder pairs on
+every connect, which is idempotent and persists, so this normally resolves
+itself; if it does not, pair the H10 by hand in Windows Bluetooth settings.
+Otherwise the strap is in a charger, or another app holds the PMD stream.
+`python scan.py --settings` shows what the sensor will actually offer.
 
 **`correlate.py` says the recordings do not overlap.** It prints both time
 ranges. If they differ by a whole number of hours, something wrote local time

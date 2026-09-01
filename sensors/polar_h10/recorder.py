@@ -94,6 +94,7 @@ class Recorder:
         self.device_info = {}
         self.counts = {"hr": 0, "rr": 0, "ecg": 0, "acc": 0, "markers": 0}
         self.errors = []
+        self._stopping = False        # teardown started; drops are expected now
         self.pmd_started = []
         self.last_hr = None
         self.last_contact = None
@@ -224,6 +225,35 @@ class Recorder:
         await self._client.write_gatt_char(p.PMD_CONTROL, payload, response=True)
         return await asyncio.wait_for(self._control_q.get(), timeout)
 
+    async def _open_pmd(self, client) -> bool:
+        """Subscribe to the PMD service, which is where ECG and ACC come from.
+
+        Windows refuses every PMD characteristic with "Insufficient
+        Authentication" until the strap is bonded to the OS. Bonding is
+        idempotent and survives reboots, so it costs nothing to ask on every
+        connect; backends that do not implement pairing never needed it.
+
+        Returns False if the service stayed shut, and the caller carries on
+        with heart rate and RR alone. Subscribing used to happen inline, where
+        a refusal propagated out of the connection block and ended the whole
+        recording -- losing the beats too, which is the one thing that must not
+        happen.
+        """
+        try:
+            await client.pair()
+        except Exception:
+            pass                          # unsupported here, or already bonded
+        try:
+            await client.start_notify(p.PMD_CONTROL, self._on_control)
+            await client.start_notify(p.PMD_DATA, self._on_pmd_data)
+            return True
+        except Exception as exc:
+            msg = ("raw ECG/ACC unavailable (%s); heart rate and RR are "
+                   "unaffected" % exc)
+            print("  ! " + msg)
+            self.errors.append(msg)
+            return False
+
     async def _start_measurement(self, name: str, meas_type: int, payload: bytes):
         try:
             resp = await self._command(payload)
@@ -267,7 +297,12 @@ class Recorder:
         loop = asyncio.get_running_loop()
 
         def _on_disconnect(_client):
-            self.errors.append("sensor disconnected")
+            # This fires on the ordinary teardown as well as on a strap that
+            # slipped. Logging both would put "sensor disconnected" in every
+            # manifest ever written, which teaches you to skip the one field
+            # that is meant to catch a real mid-session drop.
+            if not self._stopping:
+                self.errors.append("sensor disconnected")
             loop.call_soon_threadsafe(self._stop.set)
 
         # Turn Ctrl+C into a normal stop request rather than an exception, so
@@ -300,9 +335,7 @@ class Recorder:
                 await client.start_notify(p.HR_MEASUREMENT, self._on_hr)
                 print("  heart rate + RR stream started")
 
-            if {"ecg", "acc"} & self.cfg.wants:
-                await client.start_notify(p.PMD_CONTROL, self._on_control)
-                await client.start_notify(p.PMD_DATA, self._on_pmd_data)
+            if {"ecg", "acc"} & self.cfg.wants and await self._open_pmd(client):
                 if "ecg" in self.cfg.wants:
                     await self._start_measurement("ECG 130 Hz", p.ECG,
                                                   p.ecg_start_command())
@@ -313,6 +346,7 @@ class Recorder:
 
             self._banner(sid)
             await self._wait_for_stop()
+            self._stopping = True     # every later disconnect is us, not a fault
 
             for meas_type in self.pmd_started:
                 try:
