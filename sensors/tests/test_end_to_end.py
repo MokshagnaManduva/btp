@@ -155,6 +155,41 @@ def make_fpsci_db(path):
     return shots
 
 
+def test_baseline_anchor():
+    """The resting window can be pinned to the head of the recording.
+
+    The Breathing protocol puts five minutes of paced breathing between the
+    rest and the first trial, so the default pre-trial window lands inside the
+    intervention. Here the two stretches are given clearly different rates, and
+    each anchor has to find its own.
+    """
+    rest_bpm, paced_bpm = 64.0, 50.0
+    beats, offset = [], 0.0
+    while offset < 420.0:
+        rr = 60000.0 / (rest_bpm if offset < 120.0 else paced_bpm)
+        offset += rr / 1000.0
+        beats.append((T0 + offset, rr))          # (t_unix, rr_ms), as load_polar
+    polar = {"beats": beats}
+    trials = [{"start_unix": T0 + 420.0}]
+
+    pre = correlate.compute_baseline(polar, trials, 120.0)
+    assert pre["available"] and abs(pre["hr_mean_bpm"] - paced_bpm) < 1.0,         "the default anchor should land in the paced block, got %r" % pre
+    assert pre["anchor"] == correlate.PRE_TRIAL
+
+    head = correlate.compute_baseline(polar, trials, 120.0,
+                                      correlate.RECORDING_START)
+    assert head["available"] and abs(head["hr_mean_bpm"] - rest_bpm) < 1.0,         "recording-start should find the quiet two minutes, got %r" % head
+    assert head["anchor"] == correlate.RECORDING_START
+    assert head["start_utc"] == fileio.utc_string(beats[0][0])
+    assert head["window_s"] <= 120.0
+
+    # A recording that is all breathing and no rest must not silently fall back
+    # to the pre-trial window.
+    short = correlate.compute_baseline({"beats": beats[:3]}, trials, 120.0,
+                                       correlate.RECORDING_START)
+    assert short["available"] is False, short
+
+
 def read_csv_rows(path):
     with open(path, newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
@@ -236,6 +271,8 @@ def main():
         shifted = os.path.join(tmp, "processed_far")
         rc = correlate.run(far_dir, db_path, shifted, 120.0, 1.0, True)
         assert rc == 2, "a non-overlapping pair should fail loudly, got %r" % rc
+
+        test_baseline_anchor()
 
         print("")
         print("end-to-end OK: %d beats, %d trials, %d timeline bins"

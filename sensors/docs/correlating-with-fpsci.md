@@ -29,6 +29,7 @@ python correlate.py --list                # what is available
 python correlate.py --session data/raw/20260820-154720Z_184CB835
 python correlate.py --fpsci-db ../FPSci-bin/results/gridshot_M_2026_08_21-17_03_10.db
 python correlate.py --baseline 180        # longer resting window
+python correlate.py --baseline-anchor recording-start   # rest came first
 python correlate.py --bin 0.5             # finer timeline
 ```
 
@@ -211,8 +212,32 @@ By default, the 120 s ending at the first trial start. **Record two quiet
 minutes before you launch FPSci** — sitting still, strap on, not yet playing.
 Without it there is nothing to compare against and the delta columns are blank.
 
-Use `--baseline` to change the window. `summary.json` records exactly which
-window was used, so a baseline can always be reconstructed.
+Use `--baseline` to change the length of that window and `--baseline-anchor` to
+move it. `summary.json` records the window and the anchor that produced it, so
+a baseline can always be reconstructed.
+
+### Anchoring it away from the first trial
+
+`--baseline-anchor pre-trial` (the default) ends the window at the first trial.
+That is the right window when the participant straps in, sits still, and plays.
+
+It is the wrong one under **Breathing**, where the minutes before the first
+trial are the intervention rather than rest. Paced breathing at 6 breaths/min
+sits near the resonance frequency, so RSA is at its maximum and RMSSD there can
+be several times a true resting value. Anchored on the trial, every row would
+be compared against the treatment and the whole condition would read as a
+collapse in HRV that never happened.
+
+For that protocol the rest goes at the *head* of the recording — two quiet
+minutes from the moment the strap starts, then the breathing, then play — and
+the window is anchored there:
+
+```
+python correlate.py --baseline-anchor recording-start
+```
+
+Both anchors take the same `--baseline` length, so the resting window is the
+same size in every condition and the deltas stay comparable across them.
 
 Note this is a *pre-session* baseline, not a true resting baseline: sitting down
 having just put a chest strap on is not the same as resting. It works well for

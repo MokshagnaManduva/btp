@@ -5,6 +5,7 @@
     python correlate.py --session data/raw/20260820-154720Z_184CB835
     python correlate.py --fpsci-db ../FPSci-bin/results/gridshot_M_2026_08_21-17_03_10.db
     python correlate.py --list                   # what is available to join
+    python correlate.py --baseline-anchor recording-start    # Breathing sittings
 
 FPSci writes one database per run, so a sitting of four scenarios is four
 files. By default every database holding gameplay inside the recording window
@@ -296,21 +297,50 @@ def aim_fields(metric: dict) -> dict:
 # Correlation
 # --------------------------------------------------------------------------
 
-def compute_baseline(polar: dict, trials, window_s: float) -> dict:
-    """HR/HRV over the quiet window just before the first trial starts."""
+#: Where the resting window sits. "pre-trial" ends it at the first trial;
+#: "recording-start" takes the opening window_s of the recording instead.
+PRE_TRIAL = "pre-trial"
+RECORDING_START = "recording-start"
+BASELINE_ANCHORS = (PRE_TRIAL, RECORDING_START)
+
+
+def compute_baseline(polar: dict, trials, window_s: float,
+                     anchor: str = PRE_TRIAL) -> dict:
+    """HR/HRV over the quiet window every trial is compared against.
+
+    Two anchors, because where the quiet minutes sit is a property of the
+    protocol rather than of the data. "pre-trial" ends the window at the first
+    trial, which is right when the participant straps in, sits still, and then
+    plays.
+
+    "recording-start" exists for the Breathing condition, where the minutes
+    before the first trial *are* the intervention. A window measured inside
+    paced breathing is not a resting one -- RSA puts RMSSD at its maximum
+    there -- so anchoring on the trial would silently compare every trial
+    against the treatment and report the whole condition as a collapse in HRV.
+    Under that protocol the rest comes first, at the head of the recording.
+    """
     beats = polar["beats"]
     if not beats:
-        return {"available": False}
-    first_trial = min((t["start_unix"] for t in trials if t["start_unix"]),
-                      default=None)
-    end = first_trial if first_trial else beats[-1][0]
-    start = max(end - window_s, beats[0][0])
+        return {"available": False, "anchor": anchor}
+
+    if anchor == RECORDING_START:
+        start = beats[0][0]
+        end = min(start + window_s, beats[-1][0])
+        too_short = "less than 10 s of recording"
+    else:
+        first_trial = min((t["start_unix"] for t in trials if t["start_unix"]),
+                          default=None)
+        end = first_trial if first_trial else beats[-1][0]
+        start = max(end - window_s, beats[0][0])
+        too_short = "less than 10 s of recording before the first trial"
+
     if end - start < 10.0:
-        return {"available": False, "reason":
-                "less than 10 s of recording before the first trial"}
+        return {"available": False, "anchor": anchor, "reason": too_short}
     rr, times = beats_between(beats, start, end)
     metrics = hrv.hrv_metrics(rr)
     metrics.update({"available": metrics["n_beats"] >= 5,
+                    "anchor": anchor,
                     "start_utc": fileio.utc_string(start),
                     "end_utc": fileio.utc_string(end),
                     "window_s": round(end - start, 2)})
@@ -557,7 +587,8 @@ def check_overlap(polar: dict, fpsci: dict) -> dict:
 
 
 def run(session_dir: str, db_path, out_dir: str, baseline_s: float,
-        bin_s: float, refit: bool, results_dir: str = None) -> int:
+        bin_s: float, refit: bool, results_dir: str = None,
+        baseline_anchor: str = PRE_TRIAL) -> int:
     polar = load_polar(session_dir, refit=refit)
 
     print("Polar recording : %s" % session_dir)
@@ -617,13 +648,16 @@ def run(session_dir: str, db_path, out_dir: str, baseline_s: float,
         print("Warm-up         : no sitting log at %s -- rows will have no "
               "condition" % fpsci_export.sittings_path())
 
-    baseline = compute_baseline(polar, fpsci["trials"], baseline_s)
+    baseline = compute_baseline(polar, fpsci["trials"], baseline_s,
+                                baseline_anchor)
+    where = ("at the start of the recording"
+             if baseline_anchor == RECORDING_START else "before the first trial")
     if baseline.get("available"):
-        print("Baseline        : %.1f bpm over %.0f s before the first trial"
-              % (baseline["hr_mean_bpm"], baseline["window_s"]))
+        print("Baseline        : %.1f bpm over %.0f s %s"
+              % (baseline["hr_mean_bpm"], baseline["window_s"], where))
     else:
         print("Baseline        : not available (%s)"
-              % baseline.get("reason", "too few beats before the first trial"))
+              % baseline.get("reason", "too few beats %s" % where))
 
     os.makedirs(out_dir, exist_ok=True)
     trials = trial_rows(fpsci, polar, baseline, warmups)
@@ -783,7 +817,13 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=None,
                     help="output directory (default: data/processed/<recording id>)")
     ap.add_argument("--baseline", type=float, default=120.0, metavar="SECONDS",
-                    help="resting window before the first trial (default: %(default)s)")
+                    help="length of the resting window (default: %(default)s)")
+    ap.add_argument("--baseline-anchor", choices=BASELINE_ANCHORS,
+                    default=PRE_TRIAL,
+                    help="where that window sits: pre-trial ends it at the "
+                         "first trial; recording-start takes the opening "
+                         "minutes instead, which is what the Breathing "
+                         "condition needs (default: %(default)s)")
     ap.add_argument("--bin", type=float, default=1.0, metavar="SECONDS",
                     dest="bin_s", help="timeline resolution (default: %(default)s)")
     ap.add_argument("--no-refit", action="store_true",
@@ -799,7 +839,8 @@ def main(argv=None) -> int:
     out_dir = args.out or os.path.join(DEFAULT_PROCESSED_ROOT,
                                        os.path.basename(os.path.normpath(session_dir)))
     return run(session_dir, args.fpsci_db, out_dir, args.baseline, args.bin_s,
-               refit=not args.no_refit, results_dir=args.fpsci_results)
+               refit=not args.no_refit, results_dir=args.fpsci_results,
+               baseline_anchor=args.baseline_anchor)
 
 
 if __name__ == "__main__":

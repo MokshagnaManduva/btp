@@ -37,6 +37,9 @@ A normal session looks like this:
    until it can read a signal, so a dry strap is invisible.
 2. `python record.py` and leave it running. Sit still for **two minutes** — that
    quiet stretch becomes the resting baseline every trial is compared against.
+   Under the Breathing condition the rest still comes first, before the paced
+   breathing; correlate that sitting with `--baseline-anchor recording-start`
+   so the window is the quiet two minutes and not the intervention.
 3. Start the study launcher and play: `python ../app/run_study.py`. Nothing
    needs to be told about the sensor, and the sensor needs to be told nothing
    about FPSci.
