@@ -132,3 +132,46 @@ ax.set_title("Accuracy climbs every session, whatever the preparation")
 ax.text(0, -0.22, "*Two of ten participants did Breathing in session 2 and Aim in session 3; one has no session 4.",
         transform=ax.transAxes, fontsize=8.5, color=INK2)
 save(fig, "practice_curve.png")
+
+# ---------------------------------------------------------------- 4. cardiac phase
+pol = json.load(open(os.path.join(SRC, "polar.json")))
+cp = pol["cardiac_phase_shots"]["all"]
+q = [cp["hit_by_quarter"][str(i)] * 100 for i in range(4)]
+fig, ax = plt.subplots(figsize=(7, 3.6))
+ax.plot(range(4), q, color=COLOR["Aim"], lw=2, marker="o", ms=9, mec="white", mew=2)
+for i, v in enumerate(q):
+    ax.annotate("%.1f%%" % v, (i, v), xytext=(0, 10), textcoords="offset points",
+                ha="center", fontsize=9.5, color=INK)
+ax.set_xticks(range(4), ["1st quarter\n(just after beat)", "2nd quarter",
+                         "3rd quarter", "4th quarter\n(before next beat)"])
+ax.set_ylim(88, 92.5)
+ax.grid(axis="x", visible=False)
+ax.set_ylabel("Hit rate (%)")
+ax.set_title("Shots hit more often early in the heartbeat (%s shots)"
+             % format(cp["n_shots"], ","))
+ax.text(0, -0.3, "Axis does not start at zero. Exploratory; R-peaks detected from the raw 130 Hz ECG.",
+        transform=ax.transAxes, fontsize=8.5, color=INK2)
+save(fig, "cardiac_phase.png")
+
+# ---------------------------------------------------------------- 5. torso stillness
+acc_ = pd.read_csv(os.path.join(SRC, "polar_acc.csv"))
+runs_m = pd.read_csv(os.path.join(SRC, "dataset_runs_models.csv"))
+move = acc_.groupby("name").move_flicks.mean()
+score = runs_m[runs_m.scenario == "flicks"].groupby("name")[chosen["flicks"]].mean()
+d = pd.concat([move, score], axis=1, keys=["move", "score"]).dropna()
+from scipy import stats as _st  # noqa: E402
+rho, p = _st.spearmanr(d.move, d.score)
+fig, ax = plt.subplots(figsize=(7, 4.2))
+ax.scatter(d.move, d.score, s=60, color=COLOR["Aim"], edgecolor="white", lw=2, zorder=3)
+for n, r in d.iterrows():
+    ax.annotate(n, (r.move, r.score), xytext=(6, -13 if n == "P08" else 4),
+                textcoords="offset points",
+                fontsize=8.5, color=INK2)
+k = np.polyfit(d.move, d.score, 1)
+xs = np.linspace(d.move.min(), d.move.max(), 10)
+ax.plot(xs, np.polyval(k, xs), color=INK2, lw=1.2, ls="--")
+ax.set_xlabel("Torso movement during flicks (mg, chest accelerometer)")
+ax.set_ylabel("Flicks score (Fitts' throughput, bits/s)")
+ax.set_title(("Players who move less flick better (Spearman ρ = %.2f, p = %.3f)"
+              % (rho, p)).replace("-", "−"))
+save(fig, "torso_vs_flicks.png")

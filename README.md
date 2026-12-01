@@ -2,7 +2,7 @@
 
 Does a warm-up change how well you aim, and can a heart-rate strap see it?
 
-**→ Read the findings: [REPORT.md](REPORT.md)**
+**→ Read the findings: [BTP_Final_Report.pdf](BTP_Final_Report.pdf) (full report) · [REPORT.md](REPORT.md) (summary)**
 
 Two halves that never talk to each other while recording. FPSci records aim
 performance, a Polar H10 records heart rate and ECG, and both stamp every row

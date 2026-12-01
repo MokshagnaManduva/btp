@@ -92,3 +92,6 @@ findings/
 #
 #   docs/config-before-rewrite/   the config that produced the pilot data.
 # ---------------------------------------------------------------------------
+
+# The final report is built by stats/build_pdf_report.py and is meant to be read.
+!/BTP_Final_Report.pdf

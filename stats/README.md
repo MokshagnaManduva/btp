@@ -32,10 +32,11 @@ survives. `results/` is what the repository carries.
 | `build_report.py` + `report_template.html` | the results page |
 | `publish.py` | pseudonymised copy of the outputs into `results/` |
 | `report_figures.py` | the figures in `REPORT.md`, drawn from `results/` only |
+| `build_pdf_report.py` | the full report, `BTP_Final_Report.pdf`, from `results/` only |
 
 Run order: `analyze.py`, `composite.py`, `models.py`, `polar.py`,
 `hit_placement.py`, `rank_analysis.py`, `deck_models.py`, `build_report.py`,
-`publish.py`, `report_figures.py`.
+`publish.py`, `report_figures.py`, `build_pdf_report.py`.
 
 ## What `analyze.py` does
 
