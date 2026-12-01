@@ -9,6 +9,7 @@ Requires bleak:  python -m pip install bleak
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import os
 import sys
 import time
@@ -286,6 +287,54 @@ class Recorder:
 
     # -- main loop --------------------------------------------------------
 
+    CONNECT_ATTEMPTS = 3
+
+    @contextlib.asynccontextmanager
+    async def _connect(self, client_cls, device, on_disconnect):
+        """Connect, retrying with a fresh client and a fresh scan.
+
+        Windows regularly lets the first connect to an H10 hang until it times
+        out even though the strap was just seen advertising; a second attempt
+        almost always goes through.
+        """
+        connected = False
+
+        def _guarded(client):
+            # A failed attempt can report a disconnect too; only a drop after
+            # we are up should end the session.
+            if connected:
+                on_disconnect(client)
+
+        for attempt in range(1, self.CONNECT_ATTEMPTS + 1):
+            client = client_cls(device, disconnected_callback=_guarded)
+            try:
+                await client.connect()
+                break
+            except Exception as exc:
+                try:
+                    await client.disconnect()
+                except Exception:
+                    pass
+                if attempt == self.CONNECT_ATTEMPTS:
+                    raise SystemExit(
+                        "Could not connect to the strap after %d tries (%s).\n"
+                        "  - Close any other recorder and the Polar app on your phone.\n"
+                        "  - If the H10 is paired in Windows Bluetooth settings,\n"
+                        "    remove it there and try again.\n"
+                        "  - Toggle Bluetooth off and on."
+                        % (attempt, type(exc).__name__))
+                print("  connect attempt %d failed (%s); retrying..."
+                      % (attempt, type(exc).__name__))
+                await asyncio.sleep(2.0)
+                if not self.cfg.address:
+                    device = await find_device(self.cfg.device_id,
+                                               self.cfg.scan_timeout)
+        connected = True
+        try:
+            yield client
+        finally:
+            await client.disconnect()
+
     async def run(self) -> str:
         _require_bleak()
         from bleak import BleakClient
@@ -318,7 +367,7 @@ class Recorder:
         except (ValueError, OSError):
             previous_sigint = None
 
-        async with BleakClient(device, disconnected_callback=_on_disconnect) as client:
+        async with self._connect(BleakClient, device, _on_disconnect) as client:
             self._client = client
             self.device_info = await self._read_device_info()
             print("Connected: %s fw %s, battery %s%%" % (
