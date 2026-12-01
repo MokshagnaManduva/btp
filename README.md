@@ -11,6 +11,43 @@ Afterwards they share one thing: the aim-metric engine in `app/fpsci_metrics`.
 Both the exporter and the heart-rate join derive performance through it, so no
 number is computed twice.
 
+## Results
+
+10 participants, 39 sittings, 156 analysed runs; a Polar H10 recorded HR, RR,
+130 Hz ECG and 50 Hz accelerometer through every sitting. Each person did all
+four preparations (Control, Aim warmup, Breathing at 6 breaths/min, Physical
+warm-up to 45-50% above resting HR) and was compared against their own Control.
+
+- **The preparations produced the intended body states.** Paced breathing put
+  the RR-spectrum peak at the 6/min target in 10 of 10 sittings and raised SDNN
+  from 65 to 107 ms (p = .001). Physical warm-up kept play HR 5.8 bpm above
+  Control (p = .004), and it stayed raised through all four tasks.
+- **Performance rose over Control under every preparation, most under
+  Physical:** +20% on gridshot (Holm p = .009, BF10 55, 9 of 9 people), +24% on
+  flicks, +26% on tracking, using per-game scores chosen for test-retest
+  reliability before looking at condition effects.
+- **That rise cannot yet be credited to the preparations.** Control was always
+  the first sitting and Physical the last, so condition is confounded with
+  practice (VIF 21). A session-number-only model fits better than a
+  condition model in all four tasks. The design fix is a fifth Control sitting
+  plus Williams-square counterbalancing.
+- **The arousal-task-match hypothesis was not supported.** The test is
+  practice-proof because it compares tasks within a sitting. It came out null
+  (BF10 0.32), and Breathing was never the best preparation on precision tasks.
+- **Heart rate did not predict performance**, between or within people.
+- **Exploratory signals from the strap:** hit rate varies with where in the
+  cardiac cycle the shot lands (p = .008, 10,032 shots, R-peaks detected from
+  the raw ECG), and torso stillness during flicks tracks flick skill (p = .011).
+
+Full write-up: [results/findings.md](results/findings.md). The interactive
+report is [results/stats/report.html](results/stats/report.html) (download and
+open it). Every table and model output is in [results/stats/](results/stats/),
+and the code that produced it is in [stats/](stats/README.md).
+
+Participants appear only by code (P02-P11), as the consent form promises.
+`python stats/publish.py` writes `results/` from the local outputs and refuses
+to finish if any name survives.
+
 ## Run a session
 
 ```
@@ -37,9 +74,11 @@ python correlate.py
 app/           the harness: launcher, exporter, metric engine, tests
 FPSci-bin/     the game (stock FirstPersonScience.exe) and its config
   results/     raw, one database per run, never modified
-study/         sittings.csv -- which warm-up was in force, and when
+study/         sittings.csv (local only), consent forms, deck generators
 analysis/      derived CSVs, per scenario and per person
 sensors/       Polar H10 capture and the heart-rate join
+stats/         the statistical analysis; outputs to stats/out (local only)
+results/       the published, pseudonymised results and write-up
 docs/          the rewrite plan, and a snapshot of the pre-rewrite config
 FPSci/         FPSci source, for reference and the original parser
 ```
@@ -53,7 +92,9 @@ derived can be deleted and rebuilt** from a script. `analysis/` and
 only record of which warm-up condition was running, it is written by the
 launcher rather than measured, and nothing can reconstruct it from the
 databases. It sits outside `analysis/` because `--rebuild` deletes that tree --
-which destroyed this file once.
+which destroyed this file once. It records participants by name, so it is no
+longer committed (the repository is public): **back it up separately.** A
+pseudonymised copy is published as `results/sittings.csv`.
 
 ## Where the numbers end up
 
@@ -89,6 +130,9 @@ Modelled on Aim Labs tasks, defined in `FPSci-bin/experimentconfig.Any`:
 
 ## Docs
 
+- **[results/findings.md](results/findings.md)** — every analysis, its result,
+  and what can and cannot be claimed.
+- **[stats/README.md](stats/README.md)** — the analysis pipeline and how to rerun it.
 - **[docs/rewrite-plan.html](docs/rewrite-plan.html)** — why the harness looks
   like this. Read this before changing how data is collected.
 - **[app/README.md](app/README.md)** — the harness, and three traps that will
