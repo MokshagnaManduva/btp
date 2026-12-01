@@ -2,6 +2,36 @@
 
 Does a warm-up change how well you aim, and can a heart-rate strap see it?
 
+## Results
+
+**→ Full final report: [BTP_Final_Report.pdf](BTP_Final_Report.pdf)** (14 pages:
+methods, data quality, every result with figures and tables, limitations and next steps)
+
+10 participants, 39 sittings, 156 analysed runs. A Polar H10 recorded HR, RR,
+130 Hz ECG and a 50 Hz accelerometer through every sitting, time-joined to every
+shot. Each person did four preparations (Control, Aim warm-up, paced Breathing,
+Physical warm-up) and was compared with their own Control.
+
+- **The preparations produced their intended body states.** Paced breathing
+  raised HRV in 10 of 10 sittings (SDNN 65 → 107 ms, p = .001). Physical warm-up
+  kept heart rate 5.8 bpm above Control throughout play (p = .004).
+- **Aim scores rose over Control under every preparation, most after Physical**:
+  gridshot +20% (Holm p = .009, BF₁₀ 55, 9 of 9 people).
+- **That rise can't yet be credited to the preparations.** Control always came
+  first and Physical last, and a practice-only model fits better than a
+  preparation model in all four tasks. The fix is a fifth Control sitting and
+  counterbalanced orders.
+- **The arousal–task-match hypothesis was not supported.** The practice-proof
+  within-sitting test was null (BF₁₀ 0.32).
+- **Heart rate did not predict performance**, within or between people.
+- **Exploratory, from the raw sensor streams:** shots early in the cardiac cycle
+  hit more often (p = .008, 10,032 shots, R-peaks detected from the ECG), and
+  players with less torso movement had higher flick throughput (ρ = −0.76, p = .011).
+
+Participants appear only by code (P02–P11). The analysis code and every
+result table are on the
+[`mouse-trace`](https://github.com/MokshagnaManduva/btp/tree/mouse-trace) branch.
+
 Two halves that never talk to each other while recording. FPSci records aim
 performance, a Polar H10 records heart rate and ECG, and both stamp every row
 with UTC in the same format — so joining them is a time comparison and nothing

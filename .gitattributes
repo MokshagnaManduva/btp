@@ -1,0 +1,5 @@
+# Never line-ending-convert binary documents.
+*.pdf  binary
+*.pptx binary
+*.docx binary
+*.png  binary
