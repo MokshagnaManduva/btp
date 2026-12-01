@@ -2,6 +2,8 @@
 
 Does a warm-up change how well you aim, and can a heart-rate strap see it?
 
+**→ Read the findings: [REPORT.md](REPORT.md)**
+
 Two halves that never talk to each other while recording. FPSci records aim
 performance, a Polar H10 records heart rate and ECG, and both stamp every row
 with UTC in the same format — so joining them is a time comparison and nothing
@@ -39,7 +41,8 @@ warm-up to 45-50% above resting HR) and was compared against their own Control.
   cardiac cycle the shot lands (p = .008, 10,032 shots, R-peaks detected from
   the raw ECG), and torso stillness during flicks tracks flick skill (p = .011).
 
-Full write-up: [results/findings.md](results/findings.md). The interactive
+Report with figures: [REPORT.md](REPORT.md). Every test in detail:
+[results/findings.md](results/findings.md). The interactive
 report is [results/stats/report.html](results/stats/report.html) (download and
 open it). Every table and model output is in [results/stats/](results/stats/),
 and the code that produced it is in [stats/](stats/README.md).
