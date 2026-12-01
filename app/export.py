@@ -254,7 +254,11 @@ def ensure_participant(reg, name, users_row=None):
     if name in reg:
         entry = reg[name]
     else:
-        code = "P%02d" % (len(reg) + 1)
+        # One past the highest code in use, not the count: removing someone
+        # from the registry must not hand their successor an existing code.
+        taken = [int(e["participant"][1:]) for e in reg.values()
+                 if str(e.get("participant", ""))[1:].isdigit()]
+        code = "P%02d" % (max(taken, default=0) + 1)
         entry = {"participant": code, "name": name, "slug": slugify(name),
                  "mouse_dpi": "", "mouse_deg_per_mm": "", "cmp360": ""}
         reg[name] = entry
