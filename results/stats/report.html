@@ -1,0 +1,466 @@
+<title>Preparation Effects: Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with figures allowed to run wider; verdict board up top, evidence below in the order a reviewer would challenge it. */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --surface-2:#edf1f4; --ink:#141b22; --ink-2:#55616d; --ink-3:#7c8895;
+  --line:#dde3e8; --grid:#e7ebee; --axis:#c2c9cf; --accent:#1d5f8c;
+  --c-control:#8a949e; --c-aim:#257de0; --c-breath:#f47230; --c-phys:#00b894;
+  --pos:#2370cd; --neg:#d64545; --mid:#eceff1;
+  --good:#1f7a32; --good-bg:#e3f3e6; --warn:#8a5a00; --warn-bg:#fbf0d9; --bad:#b3302f; --bad-bg:#fbe5e4; --info:#3f5466; --info-bg:#e6edf3;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1115; --surface:#151b21; --surface-2:#1c242c; --ink:#e9eef3; --ink-2:#a3afbb; --ink-3:#7d8996;
+  --line:#2a333c; --grid:#262e36; --axis:#46505a; --accent:#6aa8d8;
+  --c-control:#7f8a95; --c-aim:#338ced; --c-breath:#e76624; --c-phys:#00a888;
+  --pos:#4b8fe0; --neg:#e06060; --mid:#2a3138;
+  --good:#6cc27a; --good-bg:#16301c; --warn:#e0b050; --warn-bg:#33270f; --bad:#ef7b7a; --bad-bg:#3a1a1a; --info:#a9bccc; --info-bg:#1e2a35;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d1115; --surface:#151b21; --surface-2:#1c242c; --ink:#e9eef3; --ink-2:#a3afbb; --ink-3:#7d8996;
+  --line:#2a333c; --grid:#262e36; --axis:#46505a; --accent:#6aa8d8;
+  --c-control:#7f8a95; --c-aim:#338ced; --c-breath:#e76624; --c-phys:#00a888;
+  --pos:#4b8fe0; --neg:#e06060; --mid:#2a3138;
+  --good:#6cc27a; --good-bg:#16301c; --warn:#e0b050; --warn-bg:#33270f; --bad:#ef7b7a; --bad-bg:#3a1a1a; --info:#a9bccc; --info-bg:#1e2a35;
+  color-scheme:dark;}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-0.01em;}
+h1{font-size:clamp(1.9rem,1.3rem + 2.4vw,2.7rem);font-weight:700;line-height:1.1;}
+h2{font-size:1.5rem;font-weight:600;line-height:1.25;}
+h3{font-size:1.06rem;font-weight:600;}
+p{margin:0;}
+.prose{max-width:70ch;color:var(--ink-2);display:flex;flex-direction:column;gap:12px;}
+.prose strong{color:var(--ink);font-weight:600;}
+.kicker{font-family:var(--f-data);font-size:0.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+header.top{display:flex;flex-direction:column;gap:14px;padding-bottom:26px;border-bottom:1px solid var(--line);}
+.lede{font-size:1.1rem;color:var(--ink-2);max-width:66ch;}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-data);font-size:0.8rem;color:var(--ink-2);}
+.facts b{color:var(--ink);font-weight:500;}
+section{margin-top:56px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px;}
+.sechead{display:flex;flex-direction:column;gap:6px;}
+nav.toc{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px;}
+nav.toc a{font-size:0.82rem;color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent);}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* verdict board */
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;}
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.verdict .q{font-weight:600;font-size:0.98rem;line-height:1.35;}
+.verdict .a{color:var(--ink-2);font-size:0.9rem;line-height:1.5;}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-data);font-size:0.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;font-weight:500;}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;}
+.chip.good{color:var(--good);background:var(--good-bg);}
+.chip.warn{color:var(--warn);background:var(--warn-bg);}
+.chip.bad{color:var(--bad);background:var(--bad-bg);}
+.chip.info{color:var(--info);background:var(--info-bg);}
+
+/* figures */
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+figcaption{font-size:0.86rem;color:var(--ink-2);max-width:78ch;}
+figcaption b{color:var(--ink);font-weight:600;}
+.figtitle{font-weight:600;font-size:0.95rem;}
+.chart{width:100%;overflow-x:auto;}
+.chart svg{display:block;max-width:100%;height:auto;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:0.82rem;color:var(--ink-2);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;align-self:flex-start;}
+.toggle button{font:inherit;font-size:0.82rem;padding:5px 12px;border:0;background:var(--surface);color:var(--ink-2);cursor:pointer;}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--surface);}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;}
+
+/* tables */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;}
+table{border-collapse:collapse;width:100%;font-size:0.86rem;}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap;}
+th{font-weight:600;color:var(--ink-2);font-size:0.76rem;letter-spacing:.03em;background:var(--surface-2);}
+td.n,th.n{text-align:right;font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:0.82rem;}
+tr:last-child td{border-bottom:0;}
+td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+.sig{color:var(--ink);font-weight:600;}
+.muted{color:var(--ink-3);}
+.callout{border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 6px 6px 0;max-width:78ch;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;}
+.callout strong{color:var(--ink);}
+ol.steps{margin:0;padding-left:22px;color:var(--ink-2);display:flex;flex-direction:column;gap:10px;max-width:74ch;}
+ol.steps strong{color:var(--ink);}
+code{font-family:var(--f-data);font-size:0.84em;background:var(--surface-2);padding:1px 5px;border-radius:3px;}
+.tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--surface);font-size:0.8rem;line-height:1.45;padding:7px 10px;border-radius:4px;max-width:240px;opacity:0;transition:opacity .08s;}
+.tip b{font-weight:600;}
+svg text{font-family:var(--f-body);}
+svg .tick{font-family:var(--f-data);font-size:10.5px;fill:var(--ink-3);}
+svg .lab{font-size:11.5px;fill:var(--ink-2);}
+svg .lab-strong{font-size:12px;fill:var(--ink);font-weight:600;}
+@media (prefers-reduced-motion:reduce){.tip{transition:none;}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">BTP · M. Mokshagna · analysis of the full collection</div>
+  <h1>Preparation effects on FPS aim: what the 39 sittings show</h1>
+  <p class="lede">Every preparation moved the body the way it was meant to, and accuracy rose under every preparation. But the study ran the conditions in a fixed order, and accuracy climbs by about two points per session regardless of condition. Most of what looks like a preparation effect is practice. The one test that practice cannot fake, the arousal–task interaction, comes out flat.</p>
+  <div class="facts">
+    <span><b>10</b> participants</span><span><b>39</b> sittings</span><span><b>156</b> runs analysed</span>
+    <span><b>9</b> complete (P09 has no Physical)</span><span>2 pilot · 8 held-out</span><span>ECG through every sitting</span>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#verdicts">Verdicts</a><a href="#confound">The order confound</a><a href="#manip">Manipulation check</a>
+    <a href="#accuracy">Accuracy vs Control</a><a href="#hyp">Hypotheses</a><a href="#mech">Mechanisms</a>
+    <a href="#people">Individuals</a><a href="#measure">Measurement</a><a href="#next">What to do next</a><a href="#methods">Methods</a>
+  </nav>
+</header>
+
+<section id="verdicts">
+  <div class="sechead"><div class="kicker">Summary</div><h2>Verdicts on the study's questions</h2></div>
+  <div class="verdicts">
+    <div class="verdict"><span class="chip good">Supported</span><div class="q">Did the preparations produce their intended states?</div>
+      <div class="a">Yes, in every sitting. Paced breathing put the RR spectrum's peak at 0.08–0.11 Hz in 10 of 10 Breathing sittings and raised SDNN by 42 ms on average. Marching reached the target band in 9 of 9 Physical sittings, and heart rate during play stayed 5.8 bpm above the Control sitting (p = .004).</div></div>
+    <div class="verdict"><span class="chip warn">Confounded</span><div class="q">Does preparation improve accuracy?</div>
+      <div class="a">Accuracy is higher under every preparation than under Control: +5 to +9 points for Physical, dz 0.9–1.4. But Control was always session 1 and Physical always session 4. A practice-only model fits better than a condition model in all four scenarios, and condition adds nothing once session number is known (p = .31–.94).</div></div>
+    <div class="verdict"><span class="chip bad">Not supported</span><div class="q">Arousal–task match: does raised arousal favour speed tasks over precision tasks?</div>
+      <div class="a">Practice cannot fake this test, because it compares tasks within the same sittings. Physical's gain over Breathing is the same size on speed and precision tasks: difference 0.01 SD, BF₁₀ = 0.32, which is moderate evidence for no interaction. Physical came out best on 12 of 18 speed-task comparisons and 9 of 18 precision ones (Fisher p = .50).</div></div>
+    <div class="verdict"><span class="chip bad">Contradicted</span><div class="q">Original prediction: Breathing is best for microadjust and tracking</div>
+      <div class="a">Breathing was never the best condition on a precision task: 0 of 18 cases, where practice alone predicts 4.4 (p = .007), and 0 of 14 in the held-out participants (p = .02).</div></div>
+    <div class="verdict"><span class="chip info">Suggestive</span><div class="q">Revised prediction: Aim warmup is best for microadjust and tracking</div>
+      <div class="a">Across everyone, Aim was best on 7 of 18 precision cases, against 2.9 expected from practice (p = .017). But the pilot participants are where this prediction came from. In the 8 held-out participants it weakens to 4 of 14 against 2.2 (p = .17). Worth testing properly; not yet confirmed.</div></div>
+    <div class="verdict"><span class="chip warn">Confounded</span><div class="q">Revised prediction: Physical warmup is best for gridshot and flicks</div>
+      <div class="a">Physical was best for 6 of 9 people on both tasks. But because it was always the last session, a practice-only world makes it best about 55% of the time anyway. Observed against expected: 6 vs 4.9 and 6 vs 5.2 (p = .35, .42).</div></div>
+  </div>
+</section>
+
+<section id="confound">
+  <div class="sechead"><div class="kicker">The central issue</div><h2>Condition and session number are almost the same variable</h2></div>
+  <div class="prose">
+    <p>Every participant started with <strong>Control</strong> and ended with <strong>Physical warmup</strong>. Only P07 and P08 swapped the middle pair, doing Breathing before Aim. In a regression, Physical and session number share a variance inflation factor of 21 and 15. Anything that improves with repetition looks like a Physical effect, and FPS aiming improves with repetition.</p>
+    <p>It does improve, steadily, in every task. Mean accuracy rises at every session step in all four scenarios. Session 4 is about 0.6 SD above the overall mean and session 1 about 0.6 SD below it, a gap of 1.2 SD. Pooled across tasks, that is 0.37 SD per session (p &lt; .001).</p>
+  </div>
+  <figure>
+    <div class="row"><div class="figtitle">Accuracy by session number, each run coloured by the condition that was running</div>
+      <div class="legend" id="lg-learn"></div></div>
+    <div class="chart" id="ch-learn"></div>
+    <figcaption>Each dot is one run; the line joins the session means. Colour and position are almost interchangeable: Control sits at session 1 and Physical at session 4, with Aim and Breathing in between. Tracking is scored as the share of beam time on target, so it sits on a lower scale.</figcaption>
+  </figure>
+  <div class="tbl"><table id="tb-models"></table></div>
+  <div class="prose"><p>Akaike weights say which of four models the data favour, per scenario. The session-only model wins every time. Adding condition on top of session never improves the fit. One caveat: a linear practice trend is identified here only because two people broke the fixed order, so "adjusted" condition effects come with standard errors of 3–8 accuracy points. The design cannot decide between the two explanations. It can only say that practice is enough.</p></div>
+</section>
+
+<section id="manip">
+  <div class="sechead"><div class="kicker">Manipulation check · from the strap</div><h2>The preparations did what they were supposed to</h2></div>
+  <div class="prose"><p>All physiology was recomputed from raw RR intervals with one rule: rest is the first 120 s of every recording. That rule was needed because the existing joins used two anchors. Under Aim warmup, <code>correlate.py</code> was run with the pre-trial window, which falls inside the aim routine, so its stored ΔHR for those sittings compares play against the warm-up rather than against rest.</p></div>
+  <div class="two">
+    <figure><div class="figtitle">Breathing: SDNN at rest and during the paced block</div>
+      <div class="chart" id="ch-breath"></div>
+      <figcaption>SDNN rose in <b>10 of 10</b> sittings, from 65 to 107 ms on average (+42 ms, 95% CI 21–63, p = .001). RMSSD rose in 9 of 10. The spectral peak during paced breathing sat at 0.078–0.109 Hz in every sitting, which is the 6-per-minute target.</figcaption></figure>
+    <figure><div class="figtitle">Heart rate during play, relative to that sitting's rest</div>
+      <div class="chart" id="ch-phys"></div>
+      <figcaption>Only Physical warmup raised arousal during play: <b>+7.6 bpm</b> on average, against +1.7 for Control, −0.2 for Aim and −2.4 for Breathing. Every participant reached 1.45× rest within a median 61 s (36–297 s), peaking 54–94% above rest. Three Physical-day "rest" readings were high (P04 104, P08 98, P06 95 bpm), so this delta understates the effect for them. Against each person's typical rest it is +13.3 bpm.</figcaption></figure>
+  </div>
+  <div class="prose"><p>The arousal persisted through the whole sitting: heart rate above typical rest was 14.5 bpm in the first scenario and still 11.1 bpm in the fourth. So the physical manipulation was strong and long-lived. If arousal mattered for aim, the study should have been able to see it.</p></div>
+</section>
+
+<section id="accuracy">
+  <div class="sechead"><div class="kicker">Primary outcome</div><h2>Accuracy against each person's own Control</h2></div>
+  <figure>
+    <div class="row"><div class="figtitle">Change in accuracy (points) vs Control, mean and 95% CI</div>
+      <div class="toggle" role="group" aria-label="Estimate"><button type="button" id="bt-raw" aria-pressed="true">Raw paired difference</button><button type="button" id="bt-adj" aria-pressed="false">Adjusted for session</button></div></div>
+    <div class="legend" id="lg-forest"></div>
+    <div class="chart" id="ch-forest"></div>
+    <figcaption id="cap-forest"></figcaption>
+  </figure>
+  <div class="tbl"><table id="tb-primary"></table></div>
+  <div class="prose">
+    <p>The omnibus tests agree that conditions differ. The mixed-model likelihood-ratio test gives p ≤ .002 for gridshot, flicks and microadjust accuracy, and p = .04 for tracking; Friedman tests on the 9 complete participants are similar. Across 402 pairwise comparisons (every metric, every pair of conditions), 45 reach p &lt; .05 where 20 would by chance. None survives FDR correction. Seventeen metrics times four tasks gives a lot of room to find something, and the honest summary is one consistent rise that tracks session number.</p>
+  </div>
+</section>
+
+<section id="hyp">
+  <div class="sechead"><div class="kicker">Hypothesis comparison</div><h2>Original vs revised predictions, against a fair null</h2></div>
+  <div class="prose">
+    <p>The pilot slides counted how often the predicted condition came out best and treated 1 in 4 as chance. With a practice trend that is the wrong null, because the last session wins far more than a quarter of the time. Here the null is simulated: each person keeps their own level and the fitted practice slope, but no condition does anything. Under that null, Physical is "best" 49–60% of the time and Control 3–8%.</p>
+  </div>
+  <div class="tbl"><table id="tb-score"></table></div>
+  <div class="prose"><p>"Held-out" means the 8 participants after the pilot (7 for Physical), who played no part in writing the revised predictions. They are the only fair test of the revision.</p></div>
+  <div class="callout">
+    <strong>The interaction is the real test of the arousal–task account.</strong>
+    <p>The account says raised arousal helps speed tasks and hurts or does nothing for precision tasks. Each person played all four tasks in every sitting, so comparing a condition's gain on speed tasks with its gain on precision tasks cancels the session effect. It stays valid unless tasks learn at different rates; the slopes are 0.42–0.44 SD per session for gridshot, flicks and microadjust, and 0.22 for tracking.</p>
+  </div>
+  <div class="tbl"><table id="tb-spec"></table></div>
+  <div class="prose"><p>No preparation shows a task-specific benefit. Every condition's gain over Control is spread across all four tasks, which is the signature of something general such as practice, familiarity or confidence, not of an arousal optimum that differs by task. The prediction could still be true with small effects, but the data lean against it: the Bayes factors are all below 1.</p></div>
+</section>
+
+<section id="mech">
+  <div class="sechead"><div class="kicker">Mechanism checks</div><h2>Do the pilot's motor and physiological stories hold up?</h2></div>
+  <h3>The pilot "motor signature" on new participants</h3>
+  <div class="prose"><p>Slide 9 reported that under Physical warmup both pilot participants moved more slowly and smoothly on the speed tasks, and slide 11 that Breathing "calmed the hand". Here are the same measures in the held-out participants only.</p></div>
+  <div class="tbl"><table id="tb-motor"></table></div>
+  <div class="prose"><p>None of the eight pilot claims replicates in the new sample. On gridshot, peak velocity under Physical went <strong>up</strong> on average, not down. The flicks first-hit time is faster under Physical across all participants (p = .027), but that is also what practice predicts, and in the held-out group it is not significant (p = .13). The Breathing hand-calming claims point the wrong way in the new sample.</p></div>
+
+  <h3>Warm-up decrement inside the run</h3>
+  <div class="prose"><p>The revised account (slide 11, refs 7 and 8) says the aim routine works by restoring a task-specific activity set, which should remove the early-run dip. Each run was split into its first quarter (the first 15 s, or the first 5 flick trials) and the rest. Gridshot is the sharpest test because it is always played first in a sitting.</p></div>
+  <div class="tbl"><table id="tb-dec"></table></div>
+  <div class="prose"><p>There is no reliable early-run dip to remove: gridshot's averages +1.6 points (p = .22), flicks and microadjust show none, and tracking gets slightly worse as the run goes on. Aim warmup's gridshot dip (+0.3) is smaller than Control's (+1.8), but the difference is far from significant (p = .66). At this resolution the activity-set mechanism gets no support.</p></div>
+
+  <h3>Heart rate and accuracy, regardless of condition</h3>
+  <div class="prose"><p>Ignoring the condition labels, does a run played at higher heart rate or higher RMSSD score differently from the same person's other runs? Both predictors are split into within-person and between-person parts, with session number in the model. A Yerkes–Dodson inverted U would show up as a negative quadratic term in heart rate.</p></div>
+  <div class="tbl"><table id="tb-coup"></table></div>
+  <div class="prose"><p>No within-person link in any task, and no inverted U: the one quadratic term near significance (tracking) has the wrong sign. Between people, resting RMSSD does not predict skill either (Spearman ρ −0.09 to 0.30, all p &gt; .4), so the vagal-tone finding from Olympic shooting (ref 4) does not appear here.</p></div>
+
+  <h3>Speed and accuracy trade off</h3>
+  <div class="prose"><p>Within a person, runs with higher accuracy had lower fire rates: r = −0.37 on gridshot and −0.71 on flicks. So part of any accuracy "gain" can be a choice to shoot more carefully, not better aim. Kills per second, which combines both, also rose under every preparation (gridshot: +0.18/s under Aim, +0.15/s under Physical), and it tracks session number just as accuracy does.</p></div>
+</section>
+
+<section id="people">
+  <div class="sechead"><div class="kicker">Individuals</div><h2>Who improved where</h2></div>
+  <figure>
+    <div class="figtitle">Accuracy change vs own Control, per person, scenario and condition</div>
+    <div class="legend"><span><i style="background:var(--neg)"></i>worse than Control</span><span><i style="background:var(--mid);outline:1px solid var(--axis)"></i>no change</span><span><i style="background:var(--pos)"></i>better than Control</span></div>
+    <div class="chart" id="ch-heat"></div>
+    <figcaption>Blue dominates because Control was always the first session. The people who gained most had the lowest Control scores: gain correlates −0.86 with Control accuracy on gridshot and −0.94 on flicks. Regression to the mean and the 100% ceiling produce that pattern on their own, so it is not evidence that weaker players benefit more. P02 and P03 (P) are the pilot participants.</figcaption>
+  </figure>
+</section>
+
+<section id="measure">
+  <div class="sechead"><div class="kicker">Measurement</div><h2>How much each task's score can be trusted</h2></div>
+  <div class="two">
+    <div class="tbl"><table id="tb-rel"></table></div>
+    <div class="tbl"><table id="tb-corr"></table></div>
+  </div>
+  <div class="prose">
+    <p><strong>Accuracy is a weak primary outcome on gridshot and flicks.</strong> Its test–retest reliability across a person's four sittings (ICC 3,1) is only 0.20 and 0.18, so most of its variation is session-to-session noise plus learning. Kills per second is far more stable on those tasks (0.53 and 0.67). Tracking accuracy is the most trait-like score in the study (0.72).</p>
+    <p><strong>The four tasks do not measure four separate skills.</strong> Between people, gridshot and microadjust accuracy correlate at ρ = 0.87, so they largely measure the same thing. Tracking stands apart from flicks (ρ = −0.04) and only weakly relates to the others. Slide 4's claim that the tasks separate skills holds for tracking but not for gridshot vs microadjust.</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sechead"><div class="kicker">Power and design</div><h2>What it would take to answer the question</h2></div>
+  <div class="prose">
+    <p>With 9 complete participants, a paired test has 80% power only for effects of dz ≥ 1.07, which is very large. With 20 people that falls to 0.66, and with 30 to 0.53. Taking the observed effects at face value (they are inflated by practice), Aim warmup on gridshot would need 245 people and Breathing on tracking 58. Realistic preparation effects in the dz 0.3–0.5 range need roughly 35–90 participants in a counterbalanced design.</p>
+  </div>
+  <ol class="steps">
+    <li><strong>Cheapest fix, with the people you already have: one more Control sitting each.</strong> A fifth sitting under Control turns the fixed order into an A…A design. Control 1 to Control 5 measures each person's own practice gain directly, and Physical (session 4) against Control 5 is a comparison in which practice now works <em>against</em> Physical. It costs about 6 minutes per person with the existing launcher.</li>
+    <li><strong>For new participants, counterbalance with a Williams Latin square.</strong> With 4 conditions it needs 4 orders, each condition appearing once in every position and following every other condition once. Recruit in multiples of 4.</li>
+    <li><strong>Run one or two familiarisation sittings first.</strong> Accuracy was still rising about 2 points per session at session 4, so the study sits on the steep part of the learning curve. A familiarisation phase flattens it before the conditions begin.</li>
+    <li><strong>Pre-register one primary outcome per task, chosen for reliability.</strong> Kills per second for gridshot and flicks, accuracy for tracking. Treat the motor measures as exploratory.</li>
+    <li><strong>Tighten the baseline protocol.</strong> Re-run <code>correlate.py --baseline-anchor recording-start</code> on the Aim warmup sittings, and re-take the rest whenever it reads well above the person's usual rate. Three of the nine Physical days started 95–104 bpm, which also pushed their marching targets to 138–150 bpm.</li>
+  </ol>
+</section>
+
+<section id="methods">
+  <div class="sechead"><div class="kicker">Methods and files</div><h2>How this was computed</h2></div>
+  <div class="prose">
+    <p><strong>Data.</strong> All submitted runs under <code>analysis/&lt;scenario&gt;/&lt;person&gt;/runs.csv</code>, one per participant × condition × scenario (156). The one duplicate, P02's 04:39 Control gridshot run outside any heart-rate recording, was dropped in favour of the 05:03 run inside the recorded sitting. Five runs answered "No" and two unanswered runs stay excluded, as the harness routed them. Mokshagna's trial sittings are excluded, as already committed.</p>
+    <p><strong>Physiology.</strong> Recomputed from <code>sensors/data/raw/*/rr.csv</code> using the project's own <code>filter_rr</code> and <code>hrv_metrics</code>. Respiratory peak from a Welch spectrum of the RR series resampled at 4 Hz (0.05–0.40 Hz band). The marching target is 1.45× that sitting's rest, timed on a 5-beat rolling median. One reading was checked against the raw ECG: P09's Control sitting at about 52 bpm is genuine (57 R-peaks/min in the ECG).</p>
+    <p><strong>Tests.</strong> Paired t with t-based and bootstrap 95% CIs, Wilcoxon signed-rank, and the default JZS Bayes factor (Cauchy r = 0.707, checked against the published value), with Holm correction across the 12 primary contrasts and Benjamini–Hochberg across the 402 secondary ones. Linear mixed models with random participant intercepts, fitted by ML for likelihood-ratio tests. Friedman tests on complete cases. ICC(3,1) and ICC(2,1) after Shrout and Fleiss. The practice null was simulated 20,000 times from each scenario's fitted session slope and residual SD.</p>
+    <p><strong>Rerun.</strong> <code>.venv/Scripts/python stats/analyze.py</code>, then <code>.venv/Scripts/python stats/build_report.py</code>. Every table here is also a CSV in <code>stats/out/</code>, and nothing outside that folder is written.</p>
+  </div>
+</section>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = {"runs":[{"name":"P07","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":89.66},{"name":"P07","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":84.48},{"name":"P07","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":86.61},{"name":"P07","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":20.09},{"name":"P07","cond":"Breathing","session_index":2,"scenario":"gridshot","accuracy_pct":96.81},{"name":"P07","cond":"Breathing","session_index":2,"scenario":"flicks","accuracy_pct":94.34},{"name":"P07","cond":"Breathing","session_index":2,"scenario":"microadjust","accuracy_pct":95.05},{"name":"P07","cond":"Breathing","session_index":2,"scenario":"tracking","accuracy_pct":29.36},{"name":"P07","cond":"Aim","session_index":3,"scenario":"gridshot","accuracy_pct":92.52},{"name":"P07","cond":"Aim","session_index":3,"scenario":"flicks","accuracy_pct":89.29},{"name":"P07","cond":"Aim","session_index":3,"scenario":"microadjust","accuracy_pct":97.09},{"name":"P07","cond":"Aim","session_index":3,"scenario":"tracking","accuracy_pct":32.7},{"name":"P07","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":98.73},{"name":"P07","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":100.0},{"name":"P07","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":100.0},{"name":"P07","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":25.46},{"name":"P05","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":97.44},{"name":"P05","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":90.91},{"name":"P05","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":86.87},{"name":"P05","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":18.25},{"name":"P05","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":88.54},{"name":"P05","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":94.34},{"name":"P05","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":92.93},{"name":"P05","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":23.98},{"name":"P05","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":95.88},{"name":"P05","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":89.29},{"name":"P05","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":93.64},{"name":"P05","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":24.79},{"name":"P05","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":91.82},{"name":"P05","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":90.91},{"name":"P05","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":94.34},{"name":"P05","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":28.98},{"name":"P08","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":90.22},{"name":"P08","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":74.63},{"name":"P08","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":83.49},{"name":"P08","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":31.98},{"name":"P08","cond":"Breathing","session_index":2,"scenario":"gridshot","accuracy_pct":91.09},{"name":"P08","cond":"Breathing","session_index":2,"scenario":"flicks","accuracy_pct":90.91},{"name":"P08","cond":"Breathing","session_index":2,"scenario":"microadjust","accuracy_pct":90.18},{"name":"P08","cond":"Breathing","session_index":2,"scenario":"tracking","accuracy_pct":30.73},{"name":"P08","cond":"Aim","session_index":3,"scenario":"gridshot","accuracy_pct":87.96},{"name":"P08","cond":"Aim","session_index":3,"scenario":"flicks","accuracy_pct":86.21},{"name":"P08","cond":"Aim","session_index":3,"scenario":"microadjust","accuracy_pct":94.55},{"name":"P08","cond":"Aim","session_index":3,"scenario":"tracking","accuracy_pct":41.85},{"name":"P08","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":95.24},{"name":"P08","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":96.15},{"name":"P08","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":89.19},{"name":"P08","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":41.39},{"name":"P10","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":81.52},{"name":"P10","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":78.12},{"name":"P10","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":78.5},{"name":"P10","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":19.68},{"name":"P10","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":93.55},{"name":"P10","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":86.21},{"name":"P10","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":81.25},{"name":"P10","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":22.39},{"name":"P10","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":93.88},{"name":"P10","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":89.29},{"name":"P10","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":87.13},{"name":"P10","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":18.3},{"name":"P10","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":89.69},{"name":"P10","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":92.59},{"name":"P10","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":91.09},{"name":"P10","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":24.47},{"name":"P09","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":85.59},{"name":"P09","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":70.42},{"name":"P09","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":85.04},{"name":"P09","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":31.05},{"name":"P09","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":90.0},{"name":"P09","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":78.12},{"name":"P09","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":89.84},{"name":"P09","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":34.3},{"name":"P09","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":94.12},{"name":"P09","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":81.67},{"name":"P09","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":89.43},{"name":"P09","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":35.11},{"name":"P04","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":94.23},{"name":"P04","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":96.15},{"name":"P04","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":88.18},{"name":"P04","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":41.93},{"name":"P04","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":91.51},{"name":"P04","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":96.15},{"name":"P04","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":88.29},{"name":"P04","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":35.25},{"name":"P04","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":93.07},{"name":"P04","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":96.15},{"name":"P04","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":90.91},{"name":"P04","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":39.77},{"name":"P04","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":99.0},{"name":"P04","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":90.91},{"name":"P04","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":91.89},{"name":"P04","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":35.07},{"name":"P03","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":77.68},{"name":"P03","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":78.12},{"name":"P03","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":85.71},{"name":"P03","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":27.59},{"name":"P03","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":94.59},{"name":"P03","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":86.21},{"name":"P03","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":92.44},{"name":"P03","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":38.38},{"name":"P03","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":91.51},{"name":"P03","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":84.75},{"name":"P03","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":88.89},{"name":"P03","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":37.08},{"name":"P03","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":95.24},{"name":"P03","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":94.34},{"name":"P03","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":90.7},{"name":"P03","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":35.91},{"name":"P02","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":86.32},{"name":"P02","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":96.15},{"name":"P02","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":85.11},{"name":"P02","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":17.05},{"name":"P02","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":76.0},{"name":"P02","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":81.97},{"name":"P02","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":79.46},{"name":"P02","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":19.57},{"name":"P02","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":83.16},{"name":"P02","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":89.29},{"name":"P02","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":81.65},{"name":"P02","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":19.42},{"name":"P02","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":95.51},{"name":"P02","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":94.34},{"name":"P02","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":91.74},{"name":"P02","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":19.5},{"name":"P06","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":87.8},{"name":"P06","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":89.29},{"name":"P06","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":93.14},{"name":"P06","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":22.34},{"name":"P06","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":88.68},{"name":"P06","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":92.59},{"name":"P06","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":84.47},{"name":"P06","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":27.22},{"name":"P06","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":98.77},{"name":"P06","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":94.34},{"name":"P06","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":92.55},{"name":"P06","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":26.15},{"name":"P06","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":95.29},{"name":"P06","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":98.04},{"name":"P06","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":92.78},{"name":"P06","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":32.66},{"name":"P11","cond":"Control","session_index":1,"scenario":"gridshot","accuracy_pct":91.67},{"name":"P11","cond":"Control","session_index":1,"scenario":"flicks","accuracy_pct":86.21},{"name":"P11","cond":"Control","session_index":1,"scenario":"microadjust","accuracy_pct":91.26},{"name":"P11","cond":"Control","session_index":1,"scenario":"tracking","accuracy_pct":34.88},{"name":"P11","cond":"Aim","session_index":2,"scenario":"gridshot","accuracy_pct":93.91},{"name":"P11","cond":"Aim","session_index":2,"scenario":"flicks","accuracy_pct":81.97},{"name":"P11","cond":"Aim","session_index":2,"scenario":"microadjust","accuracy_pct":96.46},{"name":"P11","cond":"Aim","session_index":2,"scenario":"tracking","accuracy_pct":26.78},{"name":"P11","cond":"Breathing","session_index":3,"scenario":"gridshot","accuracy_pct":97.03},{"name":"P11","cond":"Breathing","session_index":3,"scenario":"flicks","accuracy_pct":89.29},{"name":"P11","cond":"Breathing","session_index":3,"scenario":"microadjust","accuracy_pct":94.23},{"name":"P11","cond":"Breathing","session_index":3,"scenario":"tracking","accuracy_pct":25.77},{"name":"P11","cond":"Physical","session_index":4,"scenario":"gridshot","accuracy_pct":98.04},{"name":"P11","cond":"Physical","session_index":4,"scenario":"flicks","accuracy_pct":94.34},{"name":"P11","cond":"Physical","session_index":4,"scenario":"microadjust","accuracy_pct":93.14},{"name":"P11","cond":"Physical","session_index":4,"scenario":"tracking","accuracy_pct":35.87}],"curve":{"gridshot":[88.21,90.47,92.79,95.4],"flicks":[84.45,88.28,88.95,94.62],"microadjust":[86.39,89.04,91.01,92.76],"tracking":[26.48,28.8,30.09,31.04]},"forest":[{"scenario":"gridshot","cond":"Aim","mean":1.516,"lo":-4.5133,"hi":7.5454,"p":0.5834,"p_holm":0.7793,"dz":0.1799,"bf10":0.3543,"n":10,"adj":1.44314,"adj_lo":-5.058042800000001,"adj_hi":7.9443228,"adj_p":0.6635},{"scenario":"gridshot","cond":"Breathing","mean":5.3188,"lo":0.8678,"hi":9.7699,"p":0.0243,"p_holm":0.2086,"dz":0.8548,"bf10":3.0736,"n":10,"adj":5.20952,"adj_lo":-3.669750399999999,"adj_hi":14.0887904,"adj_p":0.25017},{"scenario":"gridshot","cond":"Physical","mean":6.8924,"lo":2.2595,"hi":11.5253,"p":0.0089,"p_holm":0.0984,"dz":1.1435,"bf10":6.9467,"n":9,"adj":6.97482,"adj_lo":-7.050430399999999,"adj_hi":21.0000704,"adj_p":0.3297},{"scenario":"flicks","cond":"Aim","mean":2.856,"lo":-2.5158,"hi":8.2278,"p":0.2598,"p_holm":0.7793,"dz":0.3803,"bf10":0.5507,"n":10,"adj":4.54615,"adj_lo":-2.4338412,"adj_hi":11.5261412,"adj_p":0.20175},{"scenario":"flicks","cond":"Breathing","mean":5.4806,"lo":0.4699,"hi":10.4912,"p":0.0353,"p_holm":0.2119,"dz":0.7825,"bf10":2.2979,"n":10,"adj":8.01577,"adj_lo":-1.5174152000000003,"adj_hi":17.5489552,"adj_p":0.09935},{"scenario":"flicks","cond":"Physical","mean":8.6171,"lo":1.5215,"hi":15.7127,"p":0.0232,"p_holm":0.2086,"dz":0.9335,"bf10":3.2854,"n":9,"adj":13.60293,"adj_lo":-1.4621003999999989,"adj_hi":28.6679604,"adj_p":0.07676},{"scenario":"microadjust","cond":"Aim","mean":3.2864,"lo":-1.3049,"hi":7.8777,"p":0.1399,"p_holm":0.585,"dz":0.512,"bf10":0.8318,"n":10,"adj":0.36815,"adj_lo":-4.5852796,"adj_hi":5.3215796,"adj_p":0.88418},{"scenario":"microadjust","cond":"Breathing","mean":3.9749,"lo":1.1928,"hi":6.757,"p":0.0103,"p_holm":0.1029,"dz":1.0221,"bf10":6.0593,"n":10,"adj":-0.40238,"adj_lo":-7.1677316,"adj_hi":6.3629716,"adj_p":0.9072},{"scenario":"microadjust","cond":"Physical","mean":6.2225,"lo":2.7435,"hi":9.7016,"p":0.0033,"p_holm":0.0399,"dz":1.3748,"bf10":15.3968,"n":9,"adj":-0.97823,"adj_lo":-11.6663452,"adj_hi":9.7098852,"adj_p":0.85763},{"scenario":"tracking","cond":"Aim","mean":3.7571,"lo":-1.1451,"hi":8.6593,"p":0.117,"p_holm":0.585,"dz":0.5483,"bf10":0.9432,"n":10,"adj":-0.46977,"adj_lo":-6.0097492,"adj_hi":5.070209199999999,"adj_p":0.868},{"scenario":"tracking","cond":"Breathing","mean":2.1626,"lo":-1.9664,"hi":6.2916,"p":0.2664,"p_holm":0.7793,"dz":0.3747,"bf10":0.542,"n":10,"adj":-4.17775,"adj_lo":-11.7441928,"adj_hi":3.3886928000000003,"adj_p":0.27917},{"scenario":"tracking","cond":"Physical","mean":5.0587,"lo":0.7183,"hi":9.399,"p":0.0276,"p_holm":0.2086,"dz":0.8959,"bf10":2.871,"n":9,"adj":-5.51319,"adj_lo":-17.4684256,"adj_hi":6.4420456,"adj_p":0.36607}],"delta":{"gridshot":{"P07":{"Aim":2.86819,"Breathing":7.15334,"Physical":9.079},"P05":{"Aim":-8.89423,"Breathing":-1.55961,"Physical":-5.61772},"P08":{"Aim":-2.25443,"Breathing":0.87172,"Physical":5.0207},"P10":{"Aim":12.02665,"Breathing":12.35581,"Physical":8.16898},"P09":{"Aim":4.41441,"Breathing":8.53206,"Physical":null},"P04":{"Aim":-2.72134,"Breathing":-1.16146,"Physical":4.76923},"P03":{"Aim":16.91602,"Breathing":13.83086,"Physical":17.55952},"P02":{"Aim":-10.31579,"Breathing":-3.15789,"Physical":9.18983},"P06":{"Aim":0.87437,"Breathing":10.96055,"Physical":7.48924},"P11":{"Aim":2.24638,"Breathing":5.36304,"Physical":6.37255}},"flicks":{"P07":{"Aim":4.80296,"Breathing":9.85686,"Physical":15.51724},"P05":{"Aim":3.43053,"Breathing":-1.62338,"Physical":0.0},"P08":{"Aim":11.58003,"Breathing":16.28223,"Physical":21.52698},"P10":{"Aim":8.0819,"Breathing":11.16071,"Physical":14.46759},"P09":{"Aim":7.70246,"Breathing":11.24413,"Physical":null},"P04":{"Aim":0.0,"Breathing":0.0,"Physical":-5.24476},"P03":{"Aim":8.0819,"Breathing":6.62076,"Physical":16.21462},"P02":{"Aim":-14.18663,"Breathing":-6.86813,"Physical":-1.81422},"P06":{"Aim":3.30688,"Breathing":5.05391,"Physical":8.7535},"P11":{"Aim":-4.23968,"Breathing":3.07882,"Physical":8.13273}},"microadjust":{"P07":{"Aim":10.48024,"Breathing":8.44236,"Physical":13.39286},"P05":{"Aim":6.06061,"Breathing":6.76768,"Physical":7.47094},"P08":{"Aim":11.05922,"Breathing":6.69233,"Physical":5.70295},"P10":{"Aim":2.74533,"Breathing":8.62404,"Physical":12.58444},"P09":{"Aim":4.80438,"Breathing":4.39152,"Physical":null},"P04":{"Aim":0.10647,"Breathing":2.72727,"Physical":3.71007},"P03":{"Aim":6.72269,"Breathing":3.1746,"Physical":4.98339},"P02":{"Aim":-5.6421,"Breathing":-3.45501,"Physical":6.63674},"P06":{"Aim":-8.67124,"Breathing":-0.58406,"Physical":-0.35375},"P11":{"Aim":5.19804,"Breathing":2.96863,"Physical":1.87512}},"tracking":{"P07":{"Aim":12.61135,"Breathing":9.2688,"Physical":5.37258},"P05":{"Aim":5.72427,"Breathing":6.5335,"Physical":10.72697},"P08":{"Aim":9.86807,"Breathing":-1.25016,"Physical":9.40931},"P10":{"Aim":2.71543,"Breathing":-1.37974,"Physical":4.79221},"P09":{"Aim":3.25057,"Breathing":4.06422,"Physical":null},"P04":{"Aim":-6.67889,"Breathing":-2.16432,"Physical":-6.86372},"P03":{"Aim":10.78441,"Breathing":9.49296,"Physical":8.31698},"P02":{"Aim":2.51841,"Breathing":2.36872,"Physical":2.45702},"P06":{"Aim":4.87856,"Breathing":3.80841,"Physical":10.32712},"P11":{"Aim":-8.10089,"Breathing":-9.11637,"Physical":0.98963}}},"people":["P07","P05","P08","P10","P09","P04","P03","P02","P06","P11"],"pilot":["P03","P02"],"order":{"P07":["Control","Breathing","Aim","Physical"],"P05":["Control","Aim","Breathing","Physical"],"P08":["Control","Breathing","Aim","Physical"],"P10":["Control","Aim","Breathing","Physical"],"P09":["Control","Aim","Breathing"],"P04":["Control","Aim","Breathing","Physical"],"P03":["Control","Aim","Breathing","Physical"],"P02":["Control","Aim","Breathing","Physical"],"P06":["Control","Aim","Breathing","Physical"],"P11":["Control","Aim","Breathing","Physical"]},"phys":[{"name":"P07","cond":"Aim","d_hr_play":-6.58,"d_hr_play_trait":-6.13,"rest_hr":83.92,"play_hr":77.34},{"name":"P07","cond":"Breathing","d_hr_play":-14.32,"d_hr_play_trait":-8.34,"rest_hr":89.45,"play_hr":75.13},{"name":"P07","cond":"Control","d_hr_play":-0.13,"d_hr_play_trait":-0.67,"rest_hr":82.93,"play_hr":82.8},{"name":"P07","cond":"Physical","d_hr_play":2.6,"d_hr_play_trait":2.15,"rest_hr":83.02,"play_hr":85.62},{"name":"P05","cond":"Aim","d_hr_play":-1.07,"d_hr_play_trait":-1.53,"rest_hr":80.48,"play_hr":79.41},{"name":"P05","cond":"Breathing","d_hr_play":1.49,"d_hr_play_trait":-1.62,"rest_hr":77.83,"play_hr":79.32},{"name":"P05","cond":"Control","d_hr_play":3.41,"d_hr_play_trait":3.87,"rest_hr":81.4,"play_hr":84.81},{"name":"P05","cond":"Physical","d_hr_play":8.74,"d_hr_play_trait":14.5,"rest_hr":86.7,"play_hr":95.44},{"name":"P08","cond":"Aim","d_hr_play":-0.89,"d_hr_play_trait":1.02,"rest_hr":89.45,"play_hr":88.56},{"name":"P08","cond":"Breathing","d_hr_play":0.89,"d_hr_play_trait":-1.02,"rest_hr":85.63,"play_hr":86.52},{"name":"P08","cond":"Control","d_hr_play":0.36,"d_hr_play_trait":-4.62,"rest_hr":82.56,"play_hr":82.92},{"name":"P08","cond":"Physical","d_hr_play":12.06,"d_hr_play_trait":22.12,"rest_hr":97.6,"play_hr":109.66},{"name":"P10","cond":"Aim","d_hr_play":4.47,"d_hr_play_trait":2.49,"rest_hr":68.35,"play_hr":72.82},{"name":"P10","cond":"Breathing","d_hr_play":2.03,"d_hr_play_trait":4.01,"rest_hr":72.31,"play_hr":74.34},{"name":"P10","cond":"Control","d_hr_play":0.74,"d_hr_play_trait":-4.15,"rest_hr":65.44,"play_hr":66.18},{"name":"P10","cond":"Physical","d_hr_play":8.8,"d_hr_play_trait":16.72,"rest_hr":78.25,"play_hr":87.05},{"name":"P09","cond":"Aim","d_hr_play":-2.33,"d_hr_play_trait":-2.33,"rest_hr":82.6,"play_hr":80.27},{"name":"P09","cond":"Breathing","d_hr_play":-19.87,"d_hr_play_trait":-19.45,"rest_hr":83.02,"play_hr":63.15},{"name":"P09","cond":"Control","d_hr_play":0.39,"d_hr_play_trait":-30.37,"rest_hr":51.84,"play_hr":52.23},{"name":"P04","cond":"Aim","d_hr_play":4.9,"d_hr_play_trait":8.54,"rest_hr":96.85,"play_hr":101.75},{"name":"P04","cond":"Breathing","d_hr_play":1.06,"d_hr_play_trait":-2.58,"rest_hr":89.57,"play_hr":90.63},{"name":"P04","cond":"Control","d_hr_play":1.74,"d_hr_play_trait":-2.05,"rest_hr":89.42,"play_hr":91.16},{"name":"P04","cond":"Physical","d_hr_play":2.2,"d_hr_play_trait":12.69,"rest_hr":103.7,"play_hr":105.9},{"name":"P03","cond":"Aim","d_hr_play":3.9,"d_hr_play_trait":1.7,"rest_hr":83.05,"play_hr":86.95},{"name":"P03","cond":"Breathing","d_hr_play":-1.93,"d_hr_play_trait":0.27,"rest_hr":87.45,"play_hr":85.52},{"name":"P03","cond":"Control","d_hr_play":7.27,"d_hr_play_trait":0.36,"rest_hr":78.34,"play_hr":85.61},{"name":"P03","cond":"Physical","d_hr_play":5.79,"d_hr_play_trait":8.08,"rest_hr":87.54,"play_hr":93.33},{"name":"P02","cond":"Aim","d_hr_play":0.15,"d_hr_play_trait":1.67,"rest_hr":88.28,"play_hr":88.43},{"name":"P02","cond":"Breathing","d_hr_play":4.46,"d_hr_play_trait":-1.62,"rest_hr":80.68,"play_hr":85.14},{"name":"P02","cond":"Control","d_hr_play":3.43,"d_hr_play_trait":4.19,"rest_hr":87.52,"play_hr":90.95},{"name":"P02","cond":"Physical","d_hr_play":12.31,"d_hr_play_trait":11.55,"rest_hr":86.01,"play_hr":98.32},{"name":"P06","cond":"Aim","d_hr_play":-1.0,"d_hr_play_trait":-4.12,"rest_hr":71.95,"play_hr":70.95},{"name":"P06","cond":"Breathing","d_hr_play":5.19,"d_hr_play_trait":8.31,"rest_hr":78.19,"play_hr":83.38},{"name":"P06","cond":"Control","d_hr_play":3.99,"d_hr_play_trait":-4.21,"rest_hr":66.87,"play_hr":70.86},{"name":"P06","cond":"Physical","d_hr_play":12.08,"d_hr_play_trait":31.95,"rest_hr":94.94,"play_hr":107.02},{"name":"P11","cond":"Aim","d_hr_play":-3.76,"d_hr_play_trait":14.17,"rest_hr":89.98,"play_hr":86.22},{"name":"P11","cond":"Breathing","d_hr_play":-3.29,"d_hr_play_trait":-1.85,"rest_hr":73.49,"play_hr":70.2},{"name":"P11","cond":"Control","d_hr_play":-4.54,"d_hr_play_trait":-5.98,"rest_hr":70.61,"play_hr":66.07},{"name":"P11","cond":"Physical","d_hr_play":3.54,"d_hr_play_trait":-0.29,"rest_hr":68.22,"play_hr":71.76}],"breath":[{"name":"P07","rest_sdnn":61.76,"paced_sdnn":99.79,"paced_resp_hz":0.094},{"name":"P05","rest_sdnn":73.96,"paced_sdnn":114.52,"paced_resp_hz":0.094},{"name":"P08","rest_sdnn":39.32,"paced_sdnn":74.46,"paced_resp_hz":0.094},{"name":"P10","rest_sdnn":69.32,"paced_sdnn":95.37,"paced_resp_hz":0.094},{"name":"P09","rest_sdnn":88.89,"paced_sdnn":192.2,"paced_resp_hz":0.094},{"name":"P04","rest_sdnn":63.57,"paced_sdnn":72.36,"paced_resp_hz":0.109},{"name":"P03","rest_sdnn":50.85,"paced_sdnn":88.31,"paced_resp_hz":0.078},{"name":"P02","rest_sdnn":42.63,"paced_sdnn":98.86,"paced_resp_hz":0.078},{"name":"P06","rest_sdnn":63.08,"paced_sdnn":134.28,"paced_resp_hz":0.094},{"name":"P11","rest_sdnn":95.8,"paced_sdnn":99.86,"paced_resp_hz":0.094}],"score":[{"h":"H_original","scenario":"gridshot","pred":"Physical","k":6,"n":9,"exp":4.9017,"p":0.34906,"k_new":4,"n_new":7,"exp_new":3.81243,"p_new":0.59686,"best":{"Physical":6,"Breathing":2,"Control":1}},{"h":"H_original","scenario":"flicks","pred":"Physical","k":6,"n":9,"exp":5.175,"p":0.42076,"k_new":5,"n_new":7,"exp_new":4.025,"p_new":0.36672,"best":{"Physical":6,"Control":2,"Aim":1}},{"h":"H_original","scenario":"microadjust","pred":"Breathing","k":0,"n":9,"exp":2.08275,"p":1.0,"k_new":0,"n_new":7,"exp_new":1.61992,"p_new":1.0,"best":{"Physical":5,"Aim":3,"Control":1}},{"h":"H_original","scenario":"tracking","pred":"Breathing","k":0,"n":9,"exp":2.2718,"p":1.0,"k_new":0,"n_new":7,"exp_new":1.76696,"p_new":1.0,"best":{"Aim":4,"Physical":4,"Control":1}},{"h":"H_revised","scenario":"gridshot","pred":"Physical","k":6,"n":9,"exp":4.9017,"p":0.34906,"k_new":4,"n_new":7,"exp_new":3.81243,"p_new":0.59686,"best":{"Physical":6,"Breathing":2,"Control":1}},{"h":"H_revised","scenario":"flicks","pred":"Physical","k":6,"n":9,"exp":5.175,"p":0.42076,"k_new":5,"n_new":7,"exp_new":4.025,"p_new":0.36672,"best":{"Physical":6,"Control":2,"Aim":1}},{"h":"H_revised","scenario":"microadjust","pred":"Aim","k":3,"n":9,"exp":1.24615,"p":0.1171,"k_new":2,"n_new":7,"exp_new":0.96923,"p_new":0.25134,"best":{"Physical":5,"Aim":3,"Control":1}},{"h":"H_revised","scenario":"tracking","pred":"Aim","k":4,"n":9,"exp":1.63505,"p":0.06337,"k_new":2,"n_new":7,"exp_new":1.27171,"p_new":0.37235,"best":{"Aim":4,"Physical":4,"Control":1}}],"specificity":{"Aim":{"speed":0.34627,"prec":0.58986,"diff":-0.24359,"lo":-1.00883,"hi":0.52165,"p":0.48975,"bf10":0.38391},"Breathing":{"speed":0.88502,"prec":0.55218,"diff":0.33283,"lo":-0.29086,"hi":0.95653,"p":0.25813,"bf10":0.55288},"Physical":{"speed":1.25693,"prec":0.97771,"diff":0.27923,"lo":-0.50332,"hi":1.06177,"p":0.43445,"bf10":0.42493}},"motor":[{"scenario":"gridshot","metric":"peak_angular_velocity_dps","cond":"Physical","mean":173.37783,"p":0.39642,"agree":4,"n":7,"mean_all":114.24305,"p_all":0.46875},{"scenario":"gridshot","metric":"aim_jitter_dps2","cond":"Physical","mean":-389.40502,"p":0.76435,"agree":5,"n":7,"mean_all":-433.67834,"p_all":0.65987},{"scenario":"flicks","metric":"peak_angular_velocity_dps","cond":"Physical","mean":-117.55785,"p":0.18594,"agree":5,"n":7,"mean_all":-128.75512,"p_all":0.06906},{"scenario":"flicks","metric":"aim_jitter_dps2","cond":"Physical","mean":-1081.81746,"p":0.58553,"agree":4,"n":7,"mean_all":-1101.79677,"p_all":0.46461},{"scenario":"flicks","metric":"time_to_first_hit_s","cond":"Physical","mean":-0.04747,"p":0.13241,"agree":5,"n":7,"mean_all":-0.07004,"p_all":0.02694},{"scenario":"gridshot","metric":"peak_angular_velocity_dps","cond":"Breathing","mean":11.77471,"p":0.73064,"agree":3,"n":8,"mean_all":-4.82789,"p_all":0.86817},{"scenario":"gridshot","metric":"mouse_path_deg","cond":"Breathing","mean":31.67728,"p":0.51671,"agree":2,"n":8,"mean_all":15.18104,"p_all":0.71383},{"scenario":"gridshot","metric":"mouse_static_frame_pct","cond":"Breathing","mean":-2.61629,"p":0.31074,"agree":3,"n":8,"mean_all":-1.96956,"p_all":0.33593}],"rel":{"gridshot|accuracy_pct":{"icc3":0.19882,"icc2":0.15069,"n":9},"gridshot|kills_per_second":{"icc3":0.53401,"icc2":0.43904,"n":9},"gridshot|angular_error_deg":{"icc3":0.66186,"icc2":0.66448,"n":9},"gridshot|time_to_first_hit_s":{"icc3":0.02845,"icc2":0.02274,"n":9},"flicks|accuracy_pct":{"icc3":0.17885,"icc2":0.12751,"n":9},"flicks|kills_per_second":{"icc3":0.66862,"icc2":0.57214,"n":9},"flicks|angular_error_deg":{"icc3":0.43728,"icc2":0.46018,"n":9},"flicks|time_to_first_hit_s":{"icc3":0.64595,"icc2":0.59511,"n":9},"microadjust|accuracy_pct":{"icc3":0.43084,"icc2":0.34887,"n":9},"microadjust|kills_per_second":{"icc3":0.54466,"icc2":0.49444,"n":9},"microadjust|angular_error_deg":{"icc3":0.51688,"icc2":0.51725,"n":9},"microadjust|time_to_first_hit_s":{"icc3":0.13532,"icc2":0.14773,"n":9},"tracking|accuracy_pct":{"icc3":0.7196,"icc2":0.68367,"n":9},"tracking|angular_error_deg":{"icc3":0.51595,"icc2":0.46564,"n":9},"tracking|time_to_first_hit_s":{"icc3":-0.05459,"icc2":-0.05528,"n":9}},"taskcorr":{"flicks":{"flicks":1.0,"gridshot":0.564,"microadjust":0.515,"tracking":-0.042},"gridshot":{"flicks":0.564,"gridshot":1.0,"microadjust":0.867,"tracking":0.394},"microadjust":{"flicks":0.515,"gridshot":0.867,"microadjust":1.0,"tracking":0.152},"tracking":{"flicks":-0.042,"gridshot":0.394,"microadjust":0.152,"tracking":1.0}},"power":[{"scenario":"gridshot","cond":"Aim","dz":0.1799,"n":10,"n_for_80pct":245},{"scenario":"gridshot","cond":"Breathing","dz":0.8548,"n":10,"n_for_80pct":13},{"scenario":"gridshot","cond":"Physical","dz":1.1435,"n":9,"n_for_80pct":9},{"scenario":"flicks","cond":"Aim","dz":0.3803,"n":10,"n_for_80pct":57},{"scenario":"flicks","cond":"Breathing","dz":0.7825,"n":10,"n_for_80pct":15},{"scenario":"flicks","cond":"Physical","dz":0.9335,"n":9,"n_for_80pct":12},{"scenario":"microadjust","cond":"Aim","dz":0.512,"n":10,"n_for_80pct":32},{"scenario":"microadjust","cond":"Breathing","dz":1.0221,"n":10,"n_for_80pct":10},{"scenario":"microadjust","cond":"Physical","dz":1.3748,"n":9,"n_for_80pct":7},{"scenario":"tracking","cond":"Aim","dz":0.5483,"n":10,"n_for_80pct":29},{"scenario":"tracking","cond":"Breathing","dz":0.3747,"n":10,"n_for_80pct":58},{"scenario":"tracking","cond":"Physical","dz":0.8959,"n":9,"n_for_80pct":12}],"decrement":{"gridshot":{"dip":{"Control":1.80736,"Aim":0.27858,"Breathing":2.10226,"Physical":2.56736},"aim_vs_ctl":-1.52878,"aim_p":0.65919},"flicks":{"dip":{"Control":2.53135,"Aim":4.27637,"Breathing":-0.24531,"Physical":-3.75461},"aim_vs_ctl":1.74502,"aim_p":0.81841},"microadjust":{"dip":{"Control":2.36651,"Aim":0.78274,"Breathing":-2.9144,"Physical":-2.2083},"aim_vs_ctl":-1.58377,"aim_p":0.19133},"tracking":{"dip":{"Control":-1.6572,"Aim":-0.20173,"Breathing":-4.42475,"Physical":-3.15212},"aim_vs_ctl":1.45547,"aim_p":0.66282}},"coupling":{"gridshot":{"hr_b":0.05583,"hr_p":0.56296,"rm_b":-0.04546,"rm_p":0.38895,"quad":-1.00853,"quad_p":0.20246},"flicks":{"hr_b":0.08183,"hr_p":0.44466,"rm_b":-0.0325,"rm_p":0.48791,"quad":-0.4128,"quad_p":0.67446},"microadjust":{"hr_b":0.04802,"hr_p":0.50606,"rm_b":-0.01282,"rm_p":0.71074,"quad":-0.70369,"quad_p":0.39431},"tracking":{"hr_b":0.00425,"hr_p":0.95968,"rm_b":-0.01824,"rm_p":0.65505,"quad":1.64032,"quad_p":0.05109}}};
+const COND = ["Control","Aim","Breathing","Physical"];
+const CV = {Control:"var(--c-control)",Aim:"var(--c-aim)",Breathing:"var(--c-breath)",Physical:"var(--c-phys)"};
+const SCEN = ["gridshot","flicks","microadjust","tracking"];
+const NS = "http://www.w3.org/2000/svg";
+const f = (x,d=1)=> x==null||!isFinite(x) ? "–" : (+x).toFixed(d);
+const sg = (x,d=1)=> x==null||!isFinite(x) ? "–" : (x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(d);
+const fp = p => p==null ? "–" : p<0.001 ? "<.001" : p.toFixed(3).replace(/^0/,"");
+const fbf = b => b==null ? "–" : b>=100 ? ">100" : b.toFixed(2);
+
+function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent,x,y,s,cls,anchor="start",extra={}){ const t=el("text",{x,y,class:cls,"text-anchor":anchor,...extra},parent); t.textContent=s; return t; }
+function niceTicks(lo,hi,n=5){ const span=hi-lo, step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0))); const err=step0/mag; const step=(err>=7.5?10:err>=3.5?5:err>=1.5?2:1)*mag; const out=[]; for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(+v.toFixed(10)); return out; }
+
+const tip=document.getElementById("tip");
+function showTip(ev,html){ tip.innerHTML=html; tip.style.opacity=1; const x=Math.min(ev.clientX+14, window.innerWidth-250); tip.style.left=x+"px"; tip.style.top=(ev.clientY+14)+"px"; }
+function hideTip(){ tip.style.opacity=0; }
+function hover(node,html){ node.addEventListener("mousemove",e=>showTip(e,html)); node.addEventListener("mouseleave",hideTip); node.style.cursor="default"; }
+
+function legend(id, conds){ const L=document.getElementById(id); L.innerHTML=conds.map(c=>`<span><i style="background:${CV[c]}"></i>${c==="Aim"?"Aim warmup":c==="Physical"?"Physical warmup":c}</span>`).join(""); }
+
+/* ---------- learning curve: small multiples ---------- */
+(function(){
+  legend("lg-learn",COND);
+  const W=1000,H=250,panW=W/4, m={l:42,r:14,t:24,b:34};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Accuracy by session number for each scenario"});
+  SCEN.forEach((s,i)=>{
+    const g=el("g",{transform:`translate(${i*panW},0)`},svg);
+    const rs=DATA.runs.filter(r=>r.scenario===s);
+    const vals=rs.map(r=>r.accuracy_pct); let lo=Math.min(...vals), hi=Math.max(...vals); const pad=(hi-lo)*0.08; lo-=pad; hi+=pad;
+    const ticks=niceTicks(lo,hi,4);
+    const iw=panW-m.l-m.r, ih=H-m.t-m.b;
+    const X=k=>m.l+(k-0.5)/4*iw, Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+    txt(g,m.l,14,s,"lab-strong");
+    ticks.forEach(t=>{ if(t<lo||t>hi) return; el("line",{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:"stroke:var(--grid)","stroke-width":1},g); txt(g,m.l-6,Y(t)+3.5,t+"","tick","end"); });
+    [1,2,3,4].forEach(k=>txt(g,X(k),H-m.b+16,"S"+k,"tick","middle"));
+    const curve=DATA.curve[s];
+    el("polyline",{points:curve.map((v,k)=>`${X(k+1)},${Y(v)}`).join(" "),fill:"none",style:"stroke:var(--ink)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},g);
+    rs.forEach((r,j)=>{
+      const jit=((j*37)%11-5)*2.2;
+      const c=el("circle",{cx:X(r.session_index)+jit,cy:Y(r.accuracy_pct),r:4,style:`fill:${CV[r.cond]};stroke:var(--surface)`,"stroke-width":1.5,"fill-opacity":0.9},g);
+      hover(c,`<b>${r.name}</b> · ${r.cond}<br>${s} · session ${r.session_index}<br>accuracy ${f(r.accuracy_pct)}%`);
+    });
+    curve.forEach((v,k)=>{ const c=el("circle",{cx:X(k+1),cy:Y(v),r:4.5,style:"fill:var(--ink);stroke:var(--surface)","stroke-width":2},g); hover(c,`<b>${s}</b> session ${k+1}<br>mean accuracy ${f(v,2)}%`); });
+  });
+  document.getElementById("ch-learn").appendChild(svg);
+})();
+
+/* ---------- model comparison table ---------- */
+(function(){
+  const rows=[["gridshot",0.00,0.60,0.29,0.11,"2.38","<.001",".46"],["flicks",0.00,0.54,0.32,0.14,"2.87","<.001",".35"],["microadjust",0.00,0.89,0.06,0.05,"2.10","<.001",".94"],["tracking",0.03,0.66,0.11,0.19,"1.65",".002",".31"]];
+  document.getElementById("tb-models").innerHTML=`<thead><tr><th>Scenario</th><th class="n">w(null)</th><th class="n">w(session only)</th><th class="n">w(condition only)</th><th class="n">w(both)</th><th class="n">pts / session</th><th class="n">p</th><th class="n">condition | session, p</th></tr></thead><tbody>`+
+  rows.map(r=>`<tr><td>${r[0]}</td><td class="n muted">${r[1].toFixed(2)}</td><td class="n sig">${r[2].toFixed(2)}</td><td class="n">${r[3].toFixed(2)}</td><td class="n">${r[4].toFixed(2)}</td><td class="n">${r[5]}</td><td class="n">${r[6]}</td><td class="n">${r[7]}</td></tr>`).join("")+"</tbody>";
+})();
+
+/* ---------- breathing slope chart ---------- */
+(function(){
+  const W=460,H=260,m={l:48,r:96,t:16,b:30};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"SDNN at rest and paced breathing per participant"});
+  const B=DATA.breath; const vals=B.flatMap(b=>[b.rest_sdnn,b.paced_sdnn]); const lo=20, hi=Math.ceil(Math.max(...vals)/20)*20;
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih, x0=m.l+20, x1=m.l+iw-20;
+  niceTicks(lo,hi,5).forEach(t=>{ el("line",{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:"stroke:var(--grid)"},svg); txt(svg,m.l-6,Y(t)+3.5,t,"tick","end"); });
+  txt(svg,x0,H-8,"rest (2 min)","tick","middle"); txt(svg,x1,H-8,"paced (5 min)","tick","middle");
+  txt(svg,12,m.t+ih/2,"SDNN, ms","tick","middle",{transform:`rotate(-90 12 ${m.t+ih/2})`});
+  const sorted=[...B].sort((a,b)=>b.paced_sdnn-a.paced_sdnn);
+  let lastY=-99;
+  sorted.forEach(b=>{
+    const l=el("line",{x1:x0,x2:x1,y1:Y(b.rest_sdnn),y2:Y(b.paced_sdnn),style:"stroke:var(--c-breath)","stroke-width":2,"stroke-linecap":"round"},svg);
+    [[x0,b.rest_sdnn],[x1,b.paced_sdnn]].forEach(([x,v])=>{ const c=el("circle",{cx:x,cy:Y(v),r:4,style:"fill:var(--c-breath);stroke:var(--surface)","stroke-width":2},svg); hover(c,`<b>${b.name}</b><br>rest ${f(b.rest_sdnn)} ms → paced ${f(b.paced_sdnn)} ms<br>peak ${f(b.paced_resp_hz,3)} Hz (${f(b.paced_resp_hz*60,1)} breaths/min)`); });
+    let y=Y(b.paced_sdnn)+3.5; if(y-lastY<11) y=lastY+11; lastY=y;
+    txt(svg,x1+9,y,b.name,"tick");
+  });
+  document.getElementById("ch-breath").appendChild(svg);
+})();
+
+/* ---------- physical: play dHR strip ---------- */
+(function(){
+  const W=460,H=260,m={l:48,r:12,t:16,b:30};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Heart rate during play above rest, by condition"});
+  const P=DATA.phys; const vals=P.map(p=>p.d_hr_play); const lo=Math.floor(Math.min(...vals)/5)*5-2, hi=Math.ceil(Math.max(...vals)/5)*5+2;
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih, X=i=>m.l+(i+0.5)/4*iw;
+  niceTicks(lo,hi,6).forEach(t=>{ el("line",{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:t===0?"stroke:var(--axis)":"stroke:var(--grid)"},svg); txt(svg,m.l-6,Y(t)+3.5,(t>0?"+":"")+t,"tick","end"); });
+  txt(svg,12,m.t+ih/2,"Δ HR in play, bpm","tick","middle",{transform:`rotate(-90 12 ${m.t+ih/2})`});
+  COND.forEach((c,i)=>{
+    const rs=P.filter(p=>p.cond===c); const mean=rs.reduce((a,b)=>a+b.d_hr_play,0)/rs.length;
+    txt(svg,X(i),H-8,c,"tick","middle");
+    el("line",{x1:X(i)-26,x2:X(i)+26,y1:Y(mean),y2:Y(mean),style:"stroke:var(--ink)","stroke-width":2,"stroke-linecap":"round"},svg);
+    rs.forEach((r,j)=>{ const c2=el("circle",{cx:X(i)+((j*29)%9-4)*3.2,cy:Y(r.d_hr_play),r:4.5,style:`fill:${CV[c]};stroke:var(--surface)`,"stroke-width":2},svg); hover(c2,`<b>${r.name}</b> · ${c}<br>rest ${f(r.rest_hr)} → play ${f(r.play_hr)} bpm<br>Δ ${sg(r.d_hr_play)} bpm (vs typical rest ${sg(r.d_hr_play_trait)})`); });
+    txt(svg,X(i)+30,Y(mean)+3.5,sg(mean),"tick");
+  });
+  document.getElementById("ch-phys").appendChild(svg);
+})();
+
+/* ---------- forest plot ---------- */
+let mode="raw";
+function drawForest(){
+  legend("lg-forest",["Aim","Breathing","Physical"]);
+  const host=document.getElementById("ch-forest"); host.innerHTML="";
+  const F=DATA.forest; const lo0=mode==="raw"?Math.min(...F.map(r=>r.lo)):Math.min(...F.map(r=>r.adj_lo)); const hi0=mode==="raw"?Math.max(...F.map(r=>r.hi)):Math.max(...F.map(r=>r.adj_hi));
+  const lo=Math.floor(lo0/5)*5, hi=Math.ceil(hi0/5)*5;
+  const rowH=22, gapH=16, m={l:110,r:70,t:10,b:30};
+  const H=m.t+m.b+SCEN.length*(3*rowH+gapH); const W=900; const iw=W-m.l-m.r;
+  const X=v=>m.l+(v-lo)/(hi-lo)*iw;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Change in accuracy against control with confidence intervals"});
+  niceTicks(lo,hi,8).forEach(t=>{ el("line",{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,style:t===0?"stroke:var(--axis)":"stroke:var(--grid)","stroke-width":t===0?1.5:1},svg); txt(svg,X(t),H-m.b+16,(t>0?"+":"")+t,"tick","middle"); });
+  txt(svg,X(hi),H-4,"accuracy points vs Control →","tick","end");
+  let y=m.t;
+  SCEN.forEach(s=>{
+    txt(svg,8,y+rowH*1.5+4,s,"lab-strong");
+    ["Aim","Breathing","Physical"].forEach(c=>{
+      const r=F.find(q=>q.scenario===s&&q.cond===c); const cy=y+rowH/2;
+      const a=mode==="raw"?r.lo:r.adj_lo, b=mode==="raw"?r.hi:r.adj_hi, mu=mode==="raw"?r.mean:r.adj, p=mode==="raw"?r.p:r.adj_p;
+      el("line",{x1:X(a),x2:X(b),y1:cy,y2:cy,style:`stroke:${CV[c]}`,"stroke-width":2,"stroke-linecap":"round"},svg);
+      const d=el("circle",{cx:X(mu),cy,r:5,style:`fill:${CV[c]};stroke:var(--surface)`,"stroke-width":2},svg);
+      const hit=el("rect",{x:X(a)-6,y:cy-9,width:Math.max(12,X(b)-X(a)+12),height:18,fill:"transparent"},svg);
+      const html=`<b>${s} · ${c}</b><br>${mode==="raw"?"paired mean":"session-adjusted"} ${sg(mu)} pts<br>95% CI ${sg(a)} to ${sg(b)}<br>p ${fp(p)}${mode==="raw"?` · Holm ${fp(r.p_holm)} · BF₁₀ ${fbf(r.bf10)} · n ${r.n}`:""}`;
+      hover(hit,html); hover(d,html);
+      txt(svg,W-m.r+8,cy+4,sg(mu),"tick");
+      y+=rowH;
+    });
+    y+=gapH;
+  });
+  host.appendChild(svg);
+  document.getElementById("cap-forest").innerHTML = mode==="raw"
+   ? "Each preparation compared with the same person's Control sitting. <b>Every estimate is positive</b>, and in three of the four scenarios the size follows the session order: Physical (session 4) beats Breathing (mostly session 3), which beats Aim (mostly session 2). Only Physical on microadjust survives Holm correction (p = .040)."
+   : "The same contrasts from a mixed model that also includes a linear session trend. The intervals widen to ±5–15 points and every effect becomes indistinguishable from zero. That shows the design cannot separate the two explanations; it does not show the preparations are useless.";
+}
+document.getElementById("bt-raw").onclick=()=>{mode="raw";document.getElementById("bt-raw").setAttribute("aria-pressed","true");document.getElementById("bt-adj").setAttribute("aria-pressed","false");drawForest();};
+document.getElementById("bt-adj").onclick=()=>{mode="adj";document.getElementById("bt-adj").setAttribute("aria-pressed","true");document.getElementById("bt-raw").setAttribute("aria-pressed","false");drawForest();};
+drawForest();
+
+/* ---------- primary table ---------- */
+(function(){
+  document.getElementById("tb-primary").innerHTML=`<thead><tr><th>Scenario</th><th>Condition</th><th class="n">n</th><th class="n">Δ pts</th><th class="n">95% CI</th><th class="n">dz</th><th class="n">p</th><th class="n">p Holm</th><th class="n">BF₁₀</th><th class="n">adjusted Δ</th><th class="n">adj. p</th></tr></thead><tbody>`+
+  DATA.forest.map(r=>`<tr><td>${r.scenario}</td><td><span class="dot" style="background:${CV[r.cond]}"></span>${r.cond}</td><td class="n">${r.n}</td><td class="n">${sg(r.mean)}</td><td class="n">${sg(r.lo)} to ${sg(r.hi)}</td><td class="n">${f(r.dz,2)}</td><td class="n ${r.p<.05?"sig":""}">${fp(r.p)}</td><td class="n ${r.p_holm<.05?"sig":"muted"}">${fp(r.p_holm)}</td><td class="n">${fbf(r.bf10)}</td><td class="n">${sg(r.adj)}</td><td class="n muted">${fp(r.adj_p)}</td></tr>`).join("")+"</tbody>";
+})();
+
+/* ---------- hypothesis scorecard ---------- */
+(function(){
+  const lab={H_original:"Original (slide 6)",H_revised:"Revised (slide 11)"};
+  document.getElementById("tb-score").innerHTML=`<thead><tr><th>Prediction</th><th>Scenario</th><th>Predicted best</th><th>Who actually won (all)</th><th class="n">observed / n</th><th class="n">expected if practice only</th><th class="n">p</th><th class="n">held-out</th><th class="n">expected</th><th class="n">p</th></tr></thead><tbody>`+
+  DATA.score.map(r=>{ const won=Object.entries(r.best).sort((a,b)=>b[1]-a[1]).map(([c,k])=>`${c} ${k}`).join(", ");
+    return `<tr><td>${lab[r.h]}</td><td>${r.scenario}</td><td><span class="dot" style="background:${CV[r.pred]}"></span>${r.pred}</td><td class="muted">${won}</td><td class="n">${r.k} / ${r.n}</td><td class="n">${f(r.exp)}</td><td class="n ${r.p<.05?"sig":""}">${fp(r.p)}</td><td class="n">${r.k_new} / ${r.n_new}</td><td class="n">${f(r.exp_new)}</td><td class="n ${r.p_new<.05?"sig":""}">${fp(r.p_new)}</td></tr>`;}).join("")+"</tbody>";
+  const S=DATA.specificity;
+  document.getElementById("tb-spec").innerHTML=`<thead><tr><th>Condition vs Control</th><th class="n">gain on speed tasks (SD)</th><th class="n">gain on precision tasks (SD)</th><th class="n">speed − precision</th><th class="n">95% CI</th><th class="n">p</th><th class="n">BF₁₀</th></tr></thead><tbody>`+
+  ["Aim","Breathing","Physical"].map(c=>`<tr><td><span class="dot" style="background:${CV[c]}"></span>${c}</td><td class="n">${sg(S[c].speed,2)}</td><td class="n">${sg(S[c].prec,2)}</td><td class="n">${sg(S[c].diff,2)}</td><td class="n">${sg(S[c].lo,2)} to ${sg(S[c].hi,2)}</td><td class="n">${fp(S[c].p)}</td><td class="n">${fbf(S[c].bf10)}</td></tr>`).join("")+
+  `<tr><td>Physical − Breathing (the slide-6 interaction)</td><td class="n" colspan="2"></td><td class="n">+0.01</td><td class="n">−0.46 to +0.47</td><td class="n">.975</td><td class="n">0.32</td></tr></tbody>`;
+})();
+
+/* ---------- motor, decrement, coupling ---------- */
+(function(){
+  const nm={peak_angular_velocity_dps:"peak angular velocity (°/s)",aim_jitter_dps2:"aim jitter (°/s²)",time_to_first_hit_s:"time to first hit (s)",mouse_path_deg:"mouse path (°)",mouse_static_frame_pct:"static frames (%)"};
+  const claim={"gridshot|peak_angular_velocity_dps|Physical":"lower","gridshot|aim_jitter_dps2|Physical":"lower","flicks|peak_angular_velocity_dps|Physical":"lower","flicks|aim_jitter_dps2|Physical":"lower","flicks|time_to_first_hit_s|Physical":"lower","gridshot|peak_angular_velocity_dps|Breathing":"lower","gridshot|mouse_path_deg|Breathing":"shorter","gridshot|mouse_static_frame_pct|Breathing":"higher"};
+  const dp=m=>m==="time_to_first_hit_s"?3:m==="mouse_static_frame_pct"?1:0;
+  document.getElementById("tb-motor").innerHTML=`<thead><tr><th>Pilot claim</th><th>Scenario</th><th class="n">held-out Δ vs Control</th><th class="n">p</th><th class="n">people in pilot direction</th><th class="n">all 10, Δ</th><th class="n">p</th></tr></thead><tbody>`+
+  DATA.motor.map(r=>`<tr><td><span class="dot" style="background:${CV[r.cond]}"></span>${r.cond}: ${nm[r.metric]} ${claim[r.scenario+"|"+r.metric+"|"+r.cond]}</td><td>${r.scenario}</td><td class="n">${sg(r.mean,dp(r.metric))}</td><td class="n">${fp(r.p)}</td><td class="n">${r.agree} / ${r.n}</td><td class="n">${sg(r.mean_all,dp(r.metric))}</td><td class="n ${r.p_all<.05?"sig":""}">${fp(r.p_all)}</td></tr>`).join("")+"</tbody>";
+  const D=DATA.decrement;
+  document.getElementById("tb-dec").innerHTML=`<thead><tr><th>Scenario</th>${COND.map(c=>`<th class="n">${c}</th>`).join("")}<th class="n">Aim − Control</th><th class="n">p</th></tr></thead><tbody>`+
+  SCEN.map(s=>`<tr><td>${s}</td>${COND.map(c=>`<td class="n">${sg(D[s].dip[c])}</td>`).join("")}<td class="n">${sg(D[s].aim_vs_ctl)}</td><td class="n">${fp(D[s].aim_p)}</td></tr>`).join("")+
+  `</tbody><caption style="caption-side:bottom;text-align:left;padding:8px 12px;font-size:0.78rem;color:var(--ink-3)">Late − early accuracy, points. Positive = an early-run dip.</caption>`;
+  const C=DATA.coupling;
+  document.getElementById("tb-coup").innerHTML=`<thead><tr><th>Scenario</th><th class="n">+1 bpm above rest → accuracy</th><th class="n">p</th><th class="n">+1 ms RMSSD → accuracy</th><th class="n">p</th><th class="n">quadratic (per 10 bpm²)</th><th class="n">p</th></tr></thead><tbody>`+
+  SCEN.map(s=>`<tr><td>${s}</td><td class="n">${sg(C[s].hr_b,3)}</td><td class="n">${fp(C[s].hr_p)}</td><td class="n">${sg(C[s].rm_b,3)}</td><td class="n">${fp(C[s].rm_p)}</td><td class="n">${sg(C[s].quad,2)}</td><td class="n">${fp(C[s].quad_p)}</td></tr>`).join("")+"</tbody>";
+})();
+
+/* ---------- heatmap ---------- */
+(function(){
+  const people=DATA.people, cw=58, ch=26, m={l:96,t:44,r:8,b:8};
+  const cols=[]; SCEN.forEach(s=>["Aim","Breathing","Physical"].forEach(c=>cols.push([s,c])));
+  const W=m.l+cols.length*cw+m.r+ (SCEN.length-1)*8, H=m.t+people.length*ch+m.b;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Per-person accuracy change heatmap"});
+  const lim=15;
+  let x=m.l;
+  cols.forEach(([s,c],j)=>{
+    if(j%3===0){ txt(svg,x+cw*1.5,14,s,"lab-strong","middle"); }
+    txt(svg,x+cw/2,34,c==="Breathing"?"Breath":c==="Physical"?"Phys":c,"tick","middle");
+    people.forEach((p,i)=>{
+      const v=DATA.delta[s][p]?.[c];
+      const y=m.t+i*ch;
+      let fill="var(--surface-2)", tcol="var(--ink-3)";
+      if(v!=null){ const t=Math.min(1,Math.abs(v)/lim); const pct=Math.round(t*100); fill=`color-mix(in oklab, ${v>=0?"var(--pos)":"var(--neg)"} ${pct}%, var(--mid))`; tcol= t>0.55 ? "#ffffff" : "var(--ink)"; }
+      const r=el("rect",{x:x+1,y:y+1,width:cw-2,height:ch-2,rx:2,style:`fill:${fill}`},svg);
+      const t=txt(svg,x+cw/2,y+ch/2+4,v==null?"n/a":sg(v),"tick","middle"); t.style.fill=tcol;
+      hover(r,`<b>${p}</b> · ${s}<br>${c} vs Control: ${v==null?"no sitting":sg(v)+" pts"}`);
+    });
+    x+=cw; if(j%3===2) x+=8;
+  });
+  people.forEach((p,i)=>txt(svg,m.l-10,m.t+i*ch+ch/2+4,p+(DATA.pilot.includes(p)?" (P)":""),"lab","end"));
+  document.getElementById("ch-heat").appendChild(svg);
+})();
+
+/* ---------- reliability & task correlation ---------- */
+(function(){
+  const R=DATA.rel; const ms=[["accuracy_pct","accuracy"],["kills_per_second","kills/s"],["angular_error_deg","ang. error"]];
+  document.getElementById("tb-rel").innerHTML=`<thead><tr><th>ICC(3,1) across 4 sittings</th>${ms.map(m=>`<th class="n">${m[1]}</th>`).join("")}</tr></thead><tbody>`+
+  SCEN.map(s=>`<tr><td>${s}</td>${ms.map(([k])=>{const v=R[s+"|"+k]; return `<td class="n ${v&&v.icc3>=0.6?"sig":v&&v.icc3<0.3?"muted":""}">${v?f(v.icc3,2):"–"}</td>`;}).join("")}</tr>`).join("")+"</tbody>";
+  const C=DATA.taskcorr;
+  document.getElementById("tb-corr").innerHTML=`<thead><tr><th>Spearman ρ, person means</th>${SCEN.map(s=>`<th class="n">${s.slice(0,5)}</th>`).join("")}</tr></thead><tbody>`+
+  SCEN.map(a=>`<tr><td>${a}</td>${SCEN.map(b=>`<td class="n ${a!==b&&C[a][b]>=0.8?"sig":a===b?"muted":""}">${a===b?"–":f(C[a][b],2)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+})();
+</script>

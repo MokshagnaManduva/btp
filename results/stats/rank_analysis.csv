@@ -1,0 +1,25 @@
+group,measure,n,rho,p
+1 skill,gridshot: Control score,10,0.56,0.092
+1 skill,"gridshot: mean score, all sittings",10,0.81,0.004
+1 skill,"gridshot: mean accuracy, all sittings",10,0.25,0.493
+1 skill,flicks: Control score,10,0.57,0.088
+1 skill,"flicks: mean score, all sittings",10,0.54,0.111
+1 skill,"flicks: mean accuracy, all sittings",10,-0.39,0.26
+1 skill,microadjust: Control score,10,0.52,0.121
+1 skill,"microadjust: mean score, all sittings",10,0.86,0.001
+1 skill,"microadjust: mean accuracy, all sittings",10,0.1,0.774
+1 skill,tracking: Control score,10,0.74,0.015
+1 skill,"tracking: mean score, all sittings",10,0.67,0.034
+1 skill,"tracking: mean accuracy, all sittings",10,0.67,0.034
+1 skill,all four: mean z-score,10,0.83,0.003
+2 benefit,Aim: mean combined-score gain vs Control (%),10,-0.23,0.527
+2 benefit,Breathing: mean combined-score gain vs Control (%),10,-0.24,0.504
+2 benefit,Physical: mean combined-score gain vs Control (%),9,-0.38,0.309
+2 benefit,Aim: mean accuracy gain vs Control (%),10,-0.12,0.748
+2 benefit,Breathing: mean accuracy gain vs Control (%),10,-0.09,0.8
+2 benefit,Physical: mean accuracy gain vs Control (%),9,-0.01,0.983
+3 body,torso movement while flicking,10,-0.54,0.106
+3 body,torso movement during play,10,-0.34,0.339
+3 body,resting RMSSD (typical),10,-0.18,0.61
+3 body,resting heart rate (typical),10,0.31,0.387
+3 body,"heartbeat effect (early - other hit rate, pts)",10,-0.25,0.493

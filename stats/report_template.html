@@ -1,0 +1,466 @@
+<title>Preparation Effects: Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with figures allowed to run wider; verdict board up top, evidence below in the order a reviewer would challenge it. */
+:root{
+  --bg:#f5f7f9; --surface:#ffffff; --surface-2:#edf1f4; --ink:#141b22; --ink-2:#55616d; --ink-3:#7c8895;
+  --line:#dde3e8; --grid:#e7ebee; --axis:#c2c9cf; --accent:#1d5f8c;
+  --c-control:#8a949e; --c-aim:#257de0; --c-breath:#f47230; --c-phys:#00b894;
+  --pos:#2370cd; --neg:#d64545; --mid:#eceff1;
+  --good:#1f7a32; --good-bg:#e3f3e6; --warn:#8a5a00; --warn-bg:#fbf0d9; --bad:#b3302f; --bad-bg:#fbe5e4; --info:#3f5466; --info-bg:#e6edf3;
+  --f-head:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-data:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1115; --surface:#151b21; --surface-2:#1c242c; --ink:#e9eef3; --ink-2:#a3afbb; --ink-3:#7d8996;
+  --line:#2a333c; --grid:#262e36; --axis:#46505a; --accent:#6aa8d8;
+  --c-control:#7f8a95; --c-aim:#338ced; --c-breath:#e76624; --c-phys:#00a888;
+  --pos:#4b8fe0; --neg:#e06060; --mid:#2a3138;
+  --good:#6cc27a; --good-bg:#16301c; --warn:#e0b050; --warn-bg:#33270f; --bad:#ef7b7a; --bad-bg:#3a1a1a; --info:#a9bccc; --info-bg:#1e2a35;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d1115; --surface:#151b21; --surface-2:#1c242c; --ink:#e9eef3; --ink-2:#a3afbb; --ink-3:#7d8996;
+  --line:#2a333c; --grid:#262e36; --axis:#46505a; --accent:#6aa8d8;
+  --c-control:#7f8a95; --c-aim:#338ced; --c-breath:#e76624; --c-phys:#00a888;
+  --pos:#4b8fe0; --neg:#e06060; --mid:#2a3138;
+  --good:#6cc27a; --good-bg:#16301c; --warn:#e0b050; --warn-bg:#33270f; --bad:#ef7b7a; --bad-bg:#3a1a1a; --info:#a9bccc; --info-bg:#1e2a35;
+  color-scheme:dark;}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1040px;margin:0 auto;padding-block:40px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;letter-spacing:-0.01em;}
+h1{font-size:clamp(1.9rem,1.3rem + 2.4vw,2.7rem);font-weight:700;line-height:1.1;}
+h2{font-size:1.5rem;font-weight:600;line-height:1.25;}
+h3{font-size:1.06rem;font-weight:600;}
+p{margin:0;}
+.prose{max-width:70ch;color:var(--ink-2);display:flex;flex-direction:column;gap:12px;}
+.prose strong{color:var(--ink);font-weight:600;}
+.kicker{font-family:var(--f-data);font-size:0.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+header.top{display:flex;flex-direction:column;gap:14px;padding-bottom:26px;border-bottom:1px solid var(--line);}
+.lede{font-size:1.1rem;color:var(--ink-2);max-width:66ch;}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--f-data);font-size:0.8rem;color:var(--ink-2);}
+.facts b{color:var(--ink);font-weight:500;}
+section{margin-top:56px;display:flex;flex-direction:column;gap:18px;scroll-margin-top:16px;}
+.sechead{display:flex;flex-direction:column;gap:6px;}
+nav.toc{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px;}
+nav.toc a{font-size:0.82rem;color:var(--ink-2);text-decoration:none;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);}
+nav.toc a:hover{color:var(--accent);border-color:var(--accent);}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+/* verdict board */
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;}
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.verdict .q{font-weight:600;font-size:0.98rem;line-height:1.35;}
+.verdict .a{color:var(--ink-2);font-size:0.9rem;line-height:1.5;}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-family:var(--f-data);font-size:0.7rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;font-weight:500;}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;}
+.chip.good{color:var(--good);background:var(--good-bg);}
+.chip.warn{color:var(--warn);background:var(--warn-bg);}
+.chip.bad{color:var(--bad);background:var(--bad-bg);}
+.chip.info{color:var(--info);background:var(--info-bg);}
+
+/* figures */
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+figcaption{font-size:0.86rem;color:var(--ink-2);max-width:78ch;}
+figcaption b{color:var(--ink);font-weight:600;}
+.figtitle{font-weight:600;font-size:0.95rem;}
+.chart{width:100%;overflow-x:auto;}
+.chart svg{display:block;max-width:100%;height:auto;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:0.82rem;color:var(--ink-2);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.legend i{width:10px;height:10px;border-radius:50%;display:inline-block;}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:5px;overflow:hidden;align-self:flex-start;}
+.toggle button{font:inherit;font-size:0.82rem;padding:5px 12px;border:0;background:var(--surface);color:var(--ink-2);cursor:pointer;}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:var(--surface);}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;}
+
+/* tables */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;}
+table{border-collapse:collapse;width:100%;font-size:0.86rem;}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap;}
+th{font-weight:600;color:var(--ink-2);font-size:0.76rem;letter-spacing:.03em;background:var(--surface-2);}
+td.n,th.n{text-align:right;font-family:var(--f-data);font-variant-numeric:tabular-nums;font-size:0.82rem;}
+tr:last-child td{border-bottom:0;}
+td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle;}
+.sig{color:var(--ink);font-weight:600;}
+.muted{color:var(--ink-3);}
+.callout{border-left:3px solid var(--accent);background:var(--surface);padding:14px 18px;border-radius:0 6px 6px 0;max-width:78ch;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;}
+.callout strong{color:var(--ink);}
+ol.steps{margin:0;padding-left:22px;color:var(--ink-2);display:flex;flex-direction:column;gap:10px;max-width:74ch;}
+ol.steps strong{color:var(--ink);}
+code{font-family:var(--f-data);font-size:0.84em;background:var(--surface-2);padding:1px 5px;border-radius:3px;}
+.tip{position:fixed;pointer-events:none;z-index:20;background:var(--ink);color:var(--surface);font-size:0.8rem;line-height:1.45;padding:7px 10px;border-radius:4px;max-width:240px;opacity:0;transition:opacity .08s;}
+.tip b{font-weight:600;}
+svg text{font-family:var(--f-body);}
+svg .tick{font-family:var(--f-data);font-size:10.5px;fill:var(--ink-3);}
+svg .lab{font-size:11.5px;fill:var(--ink-2);}
+svg .lab-strong{font-size:12px;fill:var(--ink);font-weight:600;}
+@media (prefers-reduced-motion:reduce){.tip{transition:none;}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="kicker">BTP · M. Mokshagna · analysis of the full collection</div>
+  <h1>Preparation effects on FPS aim: what the 39 sittings show</h1>
+  <p class="lede">Every preparation moved the body the way it was meant to, and accuracy rose under every preparation. But the study ran the conditions in a fixed order, and accuracy climbs by about two points per session regardless of condition. Most of what looks like a preparation effect is practice. The one test that practice cannot fake, the arousal–task interaction, comes out flat.</p>
+  <div class="facts">
+    <span><b>10</b> participants</span><span><b>39</b> sittings</span><span><b>156</b> runs analysed</span>
+    <span><b>9</b> complete (P09 has no Physical)</span><span>2 pilot · 8 held-out</span><span>ECG through every sitting</span>
+  </div>
+  <nav class="toc" aria-label="Sections">
+    <a href="#verdicts">Verdicts</a><a href="#confound">The order confound</a><a href="#manip">Manipulation check</a>
+    <a href="#accuracy">Accuracy vs Control</a><a href="#hyp">Hypotheses</a><a href="#mech">Mechanisms</a>
+    <a href="#people">Individuals</a><a href="#measure">Measurement</a><a href="#next">What to do next</a><a href="#methods">Methods</a>
+  </nav>
+</header>
+
+<section id="verdicts">
+  <div class="sechead"><div class="kicker">Summary</div><h2>Verdicts on the study's questions</h2></div>
+  <div class="verdicts">
+    <div class="verdict"><span class="chip good">Supported</span><div class="q">Did the preparations produce their intended states?</div>
+      <div class="a">Yes, in every sitting. Paced breathing put the RR spectrum's peak at 0.08–0.11 Hz in 10 of 10 Breathing sittings and raised SDNN by 42 ms on average. Marching reached the target band in 9 of 9 Physical sittings, and heart rate during play stayed 5.8 bpm above the Control sitting (p = .004).</div></div>
+    <div class="verdict"><span class="chip warn">Confounded</span><div class="q">Does preparation improve accuracy?</div>
+      <div class="a">Accuracy is higher under every preparation than under Control: +5 to +9 points for Physical, dz 0.9–1.4. But Control was always session 1 and Physical always session 4. A practice-only model fits better than a condition model in all four scenarios, and condition adds nothing once session number is known (p = .31–.94).</div></div>
+    <div class="verdict"><span class="chip bad">Not supported</span><div class="q">Arousal–task match: does raised arousal favour speed tasks over precision tasks?</div>
+      <div class="a">Practice cannot fake this test, because it compares tasks within the same sittings. Physical's gain over Breathing is the same size on speed and precision tasks: difference 0.01 SD, BF₁₀ = 0.32, which is moderate evidence for no interaction. Physical came out best on 12 of 18 speed-task comparisons and 9 of 18 precision ones (Fisher p = .50).</div></div>
+    <div class="verdict"><span class="chip bad">Contradicted</span><div class="q">Original prediction: Breathing is best for microadjust and tracking</div>
+      <div class="a">Breathing was never the best condition on a precision task: 0 of 18 cases, where practice alone predicts 4.4 (p = .007), and 0 of 14 in the held-out participants (p = .02).</div></div>
+    <div class="verdict"><span class="chip info">Suggestive</span><div class="q">Revised prediction: Aim warmup is best for microadjust and tracking</div>
+      <div class="a">Across everyone, Aim was best on 7 of 18 precision cases, against 2.9 expected from practice (p = .017). But the pilot participants are where this prediction came from. In the 8 held-out participants it weakens to 4 of 14 against 2.2 (p = .17). Worth testing properly; not yet confirmed.</div></div>
+    <div class="verdict"><span class="chip warn">Confounded</span><div class="q">Revised prediction: Physical warmup is best for gridshot and flicks</div>
+      <div class="a">Physical was best for 6 of 9 people on both tasks. But because it was always the last session, a practice-only world makes it best about 55% of the time anyway. Observed against expected: 6 vs 4.9 and 6 vs 5.2 (p = .35, .42).</div></div>
+  </div>
+</section>
+
+<section id="confound">
+  <div class="sechead"><div class="kicker">The central issue</div><h2>Condition and session number are almost the same variable</h2></div>
+  <div class="prose">
+    <p>Every participant started with <strong>Control</strong> and ended with <strong>Physical warmup</strong>. Only P07 and P08 swapped the middle pair, doing Breathing before Aim. In a regression, Physical and session number share a variance inflation factor of 21 and 15. Anything that improves with repetition looks like a Physical effect, and FPS aiming improves with repetition.</p>
+    <p>It does improve, steadily, in every task. Mean accuracy rises at every session step in all four scenarios. Session 4 is about 0.6 SD above the overall mean and session 1 about 0.6 SD below it, a gap of 1.2 SD. Pooled across tasks, that is 0.37 SD per session (p &lt; .001).</p>
+  </div>
+  <figure>
+    <div class="row"><div class="figtitle">Accuracy by session number, each run coloured by the condition that was running</div>
+      <div class="legend" id="lg-learn"></div></div>
+    <div class="chart" id="ch-learn"></div>
+    <figcaption>Each dot is one run; the line joins the session means. Colour and position are almost interchangeable: Control sits at session 1 and Physical at session 4, with Aim and Breathing in between. Tracking is scored as the share of beam time on target, so it sits on a lower scale.</figcaption>
+  </figure>
+  <div class="tbl"><table id="tb-models"></table></div>
+  <div class="prose"><p>Akaike weights say which of four models the data favour, per scenario. The session-only model wins every time. Adding condition on top of session never improves the fit. One caveat: a linear practice trend is identified here only because two people broke the fixed order, so "adjusted" condition effects come with standard errors of 3–8 accuracy points. The design cannot decide between the two explanations. It can only say that practice is enough.</p></div>
+</section>
+
+<section id="manip">
+  <div class="sechead"><div class="kicker">Manipulation check · from the strap</div><h2>The preparations did what they were supposed to</h2></div>
+  <div class="prose"><p>All physiology was recomputed from raw RR intervals with one rule: rest is the first 120 s of every recording. That rule was needed because the existing joins used two anchors. Under Aim warmup, <code>correlate.py</code> was run with the pre-trial window, which falls inside the aim routine, so its stored ΔHR for those sittings compares play against the warm-up rather than against rest.</p></div>
+  <div class="two">
+    <figure><div class="figtitle">Breathing: SDNN at rest and during the paced block</div>
+      <div class="chart" id="ch-breath"></div>
+      <figcaption>SDNN rose in <b>10 of 10</b> sittings, from 65 to 107 ms on average (+42 ms, 95% CI 21–63, p = .001). RMSSD rose in 9 of 10. The spectral peak during paced breathing sat at 0.078–0.109 Hz in every sitting, which is the 6-per-minute target.</figcaption></figure>
+    <figure><div class="figtitle">Heart rate during play, relative to that sitting's rest</div>
+      <div class="chart" id="ch-phys"></div>
+      <figcaption>Only Physical warmup raised arousal during play: <b>+7.6 bpm</b> on average, against +1.7 for Control, −0.2 for Aim and −2.4 for Breathing. Every participant reached 1.45× rest within a median 61 s (36–297 s), peaking 54–94% above rest. Three Physical-day "rest" readings were high (P04 104, P08 98, P06 95 bpm), so this delta understates the effect for them. Against each person's typical rest it is +13.3 bpm.</figcaption></figure>
+  </div>
+  <div class="prose"><p>The arousal persisted through the whole sitting: heart rate above typical rest was 14.5 bpm in the first scenario and still 11.1 bpm in the fourth. So the physical manipulation was strong and long-lived. If arousal mattered for aim, the study should have been able to see it.</p></div>
+</section>
+
+<section id="accuracy">
+  <div class="sechead"><div class="kicker">Primary outcome</div><h2>Accuracy against each person's own Control</h2></div>
+  <figure>
+    <div class="row"><div class="figtitle">Change in accuracy (points) vs Control, mean and 95% CI</div>
+      <div class="toggle" role="group" aria-label="Estimate"><button type="button" id="bt-raw" aria-pressed="true">Raw paired difference</button><button type="button" id="bt-adj" aria-pressed="false">Adjusted for session</button></div></div>
+    <div class="legend" id="lg-forest"></div>
+    <div class="chart" id="ch-forest"></div>
+    <figcaption id="cap-forest"></figcaption>
+  </figure>
+  <div class="tbl"><table id="tb-primary"></table></div>
+  <div class="prose">
+    <p>The omnibus tests agree that conditions differ. The mixed-model likelihood-ratio test gives p ≤ .002 for gridshot, flicks and microadjust accuracy, and p = .04 for tracking; Friedman tests on the 9 complete participants are similar. Across 402 pairwise comparisons (every metric, every pair of conditions), 45 reach p &lt; .05 where 20 would by chance. None survives FDR correction. Seventeen metrics times four tasks gives a lot of room to find something, and the honest summary is one consistent rise that tracks session number.</p>
+  </div>
+</section>
+
+<section id="hyp">
+  <div class="sechead"><div class="kicker">Hypothesis comparison</div><h2>Original vs revised predictions, against a fair null</h2></div>
+  <div class="prose">
+    <p>The pilot slides counted how often the predicted condition came out best and treated 1 in 4 as chance. With a practice trend that is the wrong null, because the last session wins far more than a quarter of the time. Here the null is simulated: each person keeps their own level and the fitted practice slope, but no condition does anything. Under that null, Physical is "best" 49–60% of the time and Control 3–8%.</p>
+  </div>
+  <div class="tbl"><table id="tb-score"></table></div>
+  <div class="prose"><p>"Held-out" means the 8 participants after the pilot (7 for Physical), who played no part in writing the revised predictions. They are the only fair test of the revision.</p></div>
+  <div class="callout">
+    <strong>The interaction is the real test of the arousal–task account.</strong>
+    <p>The account says raised arousal helps speed tasks and hurts or does nothing for precision tasks. Each person played all four tasks in every sitting, so comparing a condition's gain on speed tasks with its gain on precision tasks cancels the session effect. It stays valid unless tasks learn at different rates; the slopes are 0.42–0.44 SD per session for gridshot, flicks and microadjust, and 0.22 for tracking.</p>
+  </div>
+  <div class="tbl"><table id="tb-spec"></table></div>
+  <div class="prose"><p>No preparation shows a task-specific benefit. Every condition's gain over Control is spread across all four tasks, which is the signature of something general such as practice, familiarity or confidence, not of an arousal optimum that differs by task. The prediction could still be true with small effects, but the data lean against it: the Bayes factors are all below 1.</p></div>
+</section>
+
+<section id="mech">
+  <div class="sechead"><div class="kicker">Mechanism checks</div><h2>Do the pilot's motor and physiological stories hold up?</h2></div>
+  <h3>The pilot "motor signature" on new participants</h3>
+  <div class="prose"><p>Slide 9 reported that under Physical warmup both pilot participants moved more slowly and smoothly on the speed tasks, and slide 11 that Breathing "calmed the hand". Here are the same measures in the held-out participants only.</p></div>
+  <div class="tbl"><table id="tb-motor"></table></div>
+  <div class="prose"><p>None of the eight pilot claims replicates in the new sample. On gridshot, peak velocity under Physical went <strong>up</strong> on average, not down. The flicks first-hit time is faster under Physical across all participants (p = .027), but that is also what practice predicts, and in the held-out group it is not significant (p = .13). The Breathing hand-calming claims point the wrong way in the new sample.</p></div>
+
+  <h3>Warm-up decrement inside the run</h3>
+  <div class="prose"><p>The revised account (slide 11, refs 7 and 8) says the aim routine works by restoring a task-specific activity set, which should remove the early-run dip. Each run was split into its first quarter (the first 15 s, or the first 5 flick trials) and the rest. Gridshot is the sharpest test because it is always played first in a sitting.</p></div>
+  <div class="tbl"><table id="tb-dec"></table></div>
+  <div class="prose"><p>There is no reliable early-run dip to remove: gridshot's averages +1.6 points (p = .22), flicks and microadjust show none, and tracking gets slightly worse as the run goes on. Aim warmup's gridshot dip (+0.3) is smaller than Control's (+1.8), but the difference is far from significant (p = .66). At this resolution the activity-set mechanism gets no support.</p></div>
+
+  <h3>Heart rate and accuracy, regardless of condition</h3>
+  <div class="prose"><p>Ignoring the condition labels, does a run played at higher heart rate or higher RMSSD score differently from the same person's other runs? Both predictors are split into within-person and between-person parts, with session number in the model. A Yerkes–Dodson inverted U would show up as a negative quadratic term in heart rate.</p></div>
+  <div class="tbl"><table id="tb-coup"></table></div>
+  <div class="prose"><p>No within-person link in any task, and no inverted U: the one quadratic term near significance (tracking) has the wrong sign. Between people, resting RMSSD does not predict skill either (Spearman ρ −0.09 to 0.30, all p &gt; .4), so the vagal-tone finding from Olympic shooting (ref 4) does not appear here.</p></div>
+
+  <h3>Speed and accuracy trade off</h3>
+  <div class="prose"><p>Within a person, runs with higher accuracy had lower fire rates: r = −0.37 on gridshot and −0.71 on flicks. So part of any accuracy "gain" can be a choice to shoot more carefully, not better aim. Kills per second, which combines both, also rose under every preparation (gridshot: +0.18/s under Aim, +0.15/s under Physical), and it tracks session number just as accuracy does.</p></div>
+</section>
+
+<section id="people">
+  <div class="sechead"><div class="kicker">Individuals</div><h2>Who improved where</h2></div>
+  <figure>
+    <div class="figtitle">Accuracy change vs own Control, per person, scenario and condition</div>
+    <div class="legend"><span><i style="background:var(--neg)"></i>worse than Control</span><span><i style="background:var(--mid);outline:1px solid var(--axis)"></i>no change</span><span><i style="background:var(--pos)"></i>better than Control</span></div>
+    <div class="chart" id="ch-heat"></div>
+    <figcaption>Blue dominates because Control was always the first session. The people who gained most had the lowest Control scores: gain correlates −0.86 with Control accuracy on gridshot and −0.94 on flicks. Regression to the mean and the 100% ceiling produce that pattern on their own, so it is not evidence that weaker players benefit more. P02 and P03 (P) are the pilot participants.</figcaption>
+  </figure>
+</section>
+
+<section id="measure">
+  <div class="sechead"><div class="kicker">Measurement</div><h2>How much each task's score can be trusted</h2></div>
+  <div class="two">
+    <div class="tbl"><table id="tb-rel"></table></div>
+    <div class="tbl"><table id="tb-corr"></table></div>
+  </div>
+  <div class="prose">
+    <p><strong>Accuracy is a weak primary outcome on gridshot and flicks.</strong> Its test–retest reliability across a person's four sittings (ICC 3,1) is only 0.20 and 0.18, so most of its variation is session-to-session noise plus learning. Kills per second is far more stable on those tasks (0.53 and 0.67). Tracking accuracy is the most trait-like score in the study (0.72).</p>
+    <p><strong>The four tasks do not measure four separate skills.</strong> Between people, gridshot and microadjust accuracy correlate at ρ = 0.87, so they largely measure the same thing. Tracking stands apart from flicks (ρ = −0.04) and only weakly relates to the others. Slide 4's claim that the tasks separate skills holds for tracking but not for gridshot vs microadjust.</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sechead"><div class="kicker">Power and design</div><h2>What it would take to answer the question</h2></div>
+  <div class="prose">
+    <p>With 9 complete participants, a paired test has 80% power only for effects of dz ≥ 1.07, which is very large. With 20 people that falls to 0.66, and with 30 to 0.53. Taking the observed effects at face value (they are inflated by practice), Aim warmup on gridshot would need 245 people and Breathing on tracking 58. Realistic preparation effects in the dz 0.3–0.5 range need roughly 35–90 participants in a counterbalanced design.</p>
+  </div>
+  <ol class="steps">
+    <li><strong>Cheapest fix, with the people you already have: one more Control sitting each.</strong> A fifth sitting under Control turns the fixed order into an A…A design. Control 1 to Control 5 measures each person's own practice gain directly, and Physical (session 4) against Control 5 is a comparison in which practice now works <em>against</em> Physical. It costs about 6 minutes per person with the existing launcher.</li>
+    <li><strong>For new participants, counterbalance with a Williams Latin square.</strong> With 4 conditions it needs 4 orders, each condition appearing once in every position and following every other condition once. Recruit in multiples of 4.</li>
+    <li><strong>Run one or two familiarisation sittings first.</strong> Accuracy was still rising about 2 points per session at session 4, so the study sits on the steep part of the learning curve. A familiarisation phase flattens it before the conditions begin.</li>
+    <li><strong>Pre-register one primary outcome per task, chosen for reliability.</strong> Kills per second for gridshot and flicks, accuracy for tracking. Treat the motor measures as exploratory.</li>
+    <li><strong>Tighten the baseline protocol.</strong> Re-run <code>correlate.py --baseline-anchor recording-start</code> on the Aim warmup sittings, and re-take the rest whenever it reads well above the person's usual rate. Three of the nine Physical days started 95–104 bpm, which also pushed their marching targets to 138–150 bpm.</li>
+  </ol>
+</section>
+
+<section id="methods">
+  <div class="sechead"><div class="kicker">Methods and files</div><h2>How this was computed</h2></div>
+  <div class="prose">
+    <p><strong>Data.</strong> All submitted runs under <code>analysis/&lt;scenario&gt;/&lt;person&gt;/runs.csv</code>, one per participant × condition × scenario (156). The one duplicate, P02's 04:39 Control gridshot run outside any heart-rate recording, was dropped in favour of the 05:03 run inside the recorded sitting. Five runs answered "No" and two unanswered runs stay excluded, as the harness routed them. Mokshagna's trial sittings are excluded, as already committed.</p>
+    <p><strong>Physiology.</strong> Recomputed from <code>sensors/data/raw/*/rr.csv</code> using the project's own <code>filter_rr</code> and <code>hrv_metrics</code>. Respiratory peak from a Welch spectrum of the RR series resampled at 4 Hz (0.05–0.40 Hz band). The marching target is 1.45× that sitting's rest, timed on a 5-beat rolling median. One reading was checked against the raw ECG: P09's Control sitting at about 52 bpm is genuine (57 R-peaks/min in the ECG).</p>
+    <p><strong>Tests.</strong> Paired t with t-based and bootstrap 95% CIs, Wilcoxon signed-rank, and the default JZS Bayes factor (Cauchy r = 0.707, checked against the published value), with Holm correction across the 12 primary contrasts and Benjamini–Hochberg across the 402 secondary ones. Linear mixed models with random participant intercepts, fitted by ML for likelihood-ratio tests. Friedman tests on complete cases. ICC(3,1) and ICC(2,1) after Shrout and Fleiss. The practice null was simulated 20,000 times from each scenario's fitted session slope and residual SD.</p>
+    <p><strong>Rerun.</strong> <code>.venv/Scripts/python stats/analyze.py</code>, then <code>.venv/Scripts/python stats/build_report.py</code>. Every table here is also a CSV in <code>stats/out/</code>, and nothing outside that folder is written.</p>
+  </div>
+</section>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const DATA = /*__DATA__*/{};
+const COND = ["Control","Aim","Breathing","Physical"];
+const CV = {Control:"var(--c-control)",Aim:"var(--c-aim)",Breathing:"var(--c-breath)",Physical:"var(--c-phys)"};
+const SCEN = ["gridshot","flicks","microadjust","tracking"];
+const NS = "http://www.w3.org/2000/svg";
+const f = (x,d=1)=> x==null||!isFinite(x) ? "–" : (+x).toFixed(d);
+const sg = (x,d=1)=> x==null||!isFinite(x) ? "–" : (x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(d);
+const fp = p => p==null ? "–" : p<0.001 ? "<.001" : p.toFixed(3).replace(/^0/,"");
+const fbf = b => b==null ? "–" : b>=100 ? ">100" : b.toFixed(2);
+
+function el(tag, attrs={}, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent,x,y,s,cls,anchor="start",extra={}){ const t=el("text",{x,y,class:cls,"text-anchor":anchor,...extra},parent); t.textContent=s; return t; }
+function niceTicks(lo,hi,n=5){ const span=hi-lo, step0=span/n, mag=Math.pow(10,Math.floor(Math.log10(step0))); const err=step0/mag; const step=(err>=7.5?10:err>=3.5?5:err>=1.5?2:1)*mag; const out=[]; for(let v=Math.ceil(lo/step)*step; v<=hi+1e-9; v+=step) out.push(+v.toFixed(10)); return out; }
+
+const tip=document.getElementById("tip");
+function showTip(ev,html){ tip.innerHTML=html; tip.style.opacity=1; const x=Math.min(ev.clientX+14, window.innerWidth-250); tip.style.left=x+"px"; tip.style.top=(ev.clientY+14)+"px"; }
+function hideTip(){ tip.style.opacity=0; }
+function hover(node,html){ node.addEventListener("mousemove",e=>showTip(e,html)); node.addEventListener("mouseleave",hideTip); node.style.cursor="default"; }
+
+function legend(id, conds){ const L=document.getElementById(id); L.innerHTML=conds.map(c=>`<span><i style="background:${CV[c]}"></i>${c==="Aim"?"Aim warmup":c==="Physical"?"Physical warmup":c}</span>`).join(""); }
+
+/* ---------- learning curve: small multiples ---------- */
+(function(){
+  legend("lg-learn",COND);
+  const W=1000,H=250,panW=W/4, m={l:42,r:14,t:24,b:34};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Accuracy by session number for each scenario"});
+  SCEN.forEach((s,i)=>{
+    const g=el("g",{transform:`translate(${i*panW},0)`},svg);
+    const rs=DATA.runs.filter(r=>r.scenario===s);
+    const vals=rs.map(r=>r.accuracy_pct); let lo=Math.min(...vals), hi=Math.max(...vals); const pad=(hi-lo)*0.08; lo-=pad; hi+=pad;
+    const ticks=niceTicks(lo,hi,4);
+    const iw=panW-m.l-m.r, ih=H-m.t-m.b;
+    const X=k=>m.l+(k-0.5)/4*iw, Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih;
+    txt(g,m.l,14,s,"lab-strong");
+    ticks.forEach(t=>{ if(t<lo||t>hi) return; el("line",{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:"stroke:var(--grid)","stroke-width":1},g); txt(g,m.l-6,Y(t)+3.5,t+"","tick","end"); });
+    [1,2,3,4].forEach(k=>txt(g,X(k),H-m.b+16,"S"+k,"tick","middle"));
+    const curve=DATA.curve[s];
+    el("polyline",{points:curve.map((v,k)=>`${X(k+1)},${Y(v)}`).join(" "),fill:"none",style:"stroke:var(--ink)","stroke-width":2,"stroke-linejoin":"round","stroke-linecap":"round"},g);
+    rs.forEach((r,j)=>{
+      const jit=((j*37)%11-5)*2.2;
+      const c=el("circle",{cx:X(r.session_index)+jit,cy:Y(r.accuracy_pct),r:4,style:`fill:${CV[r.cond]};stroke:var(--surface)`,"stroke-width":1.5,"fill-opacity":0.9},g);
+      hover(c,`<b>${r.name}</b> · ${r.cond}<br>${s} · session ${r.session_index}<br>accuracy ${f(r.accuracy_pct)}%`);
+    });
+    curve.forEach((v,k)=>{ const c=el("circle",{cx:X(k+1),cy:Y(v),r:4.5,style:"fill:var(--ink);stroke:var(--surface)","stroke-width":2},g); hover(c,`<b>${s}</b> session ${k+1}<br>mean accuracy ${f(v,2)}%`); });
+  });
+  document.getElementById("ch-learn").appendChild(svg);
+})();
+
+/* ---------- model comparison table ---------- */
+(function(){
+  const rows=[["gridshot",0.00,0.60,0.29,0.11,"2.38","<.001",".46"],["flicks",0.00,0.54,0.32,0.14,"2.87","<.001",".35"],["microadjust",0.00,0.89,0.06,0.05,"2.10","<.001",".94"],["tracking",0.03,0.66,0.11,0.19,"1.65",".002",".31"]];
+  document.getElementById("tb-models").innerHTML=`<thead><tr><th>Scenario</th><th class="n">w(null)</th><th class="n">w(session only)</th><th class="n">w(condition only)</th><th class="n">w(both)</th><th class="n">pts / session</th><th class="n">p</th><th class="n">condition | session, p</th></tr></thead><tbody>`+
+  rows.map(r=>`<tr><td>${r[0]}</td><td class="n muted">${r[1].toFixed(2)}</td><td class="n sig">${r[2].toFixed(2)}</td><td class="n">${r[3].toFixed(2)}</td><td class="n">${r[4].toFixed(2)}</td><td class="n">${r[5]}</td><td class="n">${r[6]}</td><td class="n">${r[7]}</td></tr>`).join("")+"</tbody>";
+})();
+
+/* ---------- breathing slope chart ---------- */
+(function(){
+  const W=460,H=260,m={l:48,r:96,t:16,b:30};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"SDNN at rest and paced breathing per participant"});
+  const B=DATA.breath; const vals=B.flatMap(b=>[b.rest_sdnn,b.paced_sdnn]); const lo=20, hi=Math.ceil(Math.max(...vals)/20)*20;
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih, x0=m.l+20, x1=m.l+iw-20;
+  niceTicks(lo,hi,5).forEach(t=>{ el("line",{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:"stroke:var(--grid)"},svg); txt(svg,m.l-6,Y(t)+3.5,t,"tick","end"); });
+  txt(svg,x0,H-8,"rest (2 min)","tick","middle"); txt(svg,x1,H-8,"paced (5 min)","tick","middle");
+  txt(svg,12,m.t+ih/2,"SDNN, ms","tick","middle",{transform:`rotate(-90 12 ${m.t+ih/2})`});
+  const sorted=[...B].sort((a,b)=>b.paced_sdnn-a.paced_sdnn);
+  let lastY=-99;
+  sorted.forEach(b=>{
+    const l=el("line",{x1:x0,x2:x1,y1:Y(b.rest_sdnn),y2:Y(b.paced_sdnn),style:"stroke:var(--c-breath)","stroke-width":2,"stroke-linecap":"round"},svg);
+    [[x0,b.rest_sdnn],[x1,b.paced_sdnn]].forEach(([x,v])=>{ const c=el("circle",{cx:x,cy:Y(v),r:4,style:"fill:var(--c-breath);stroke:var(--surface)","stroke-width":2},svg); hover(c,`<b>${b.name}</b><br>rest ${f(b.rest_sdnn)} ms → paced ${f(b.paced_sdnn)} ms<br>peak ${f(b.paced_resp_hz,3)} Hz (${f(b.paced_resp_hz*60,1)} breaths/min)`); });
+    let y=Y(b.paced_sdnn)+3.5; if(y-lastY<11) y=lastY+11; lastY=y;
+    txt(svg,x1+9,y,b.name,"tick");
+  });
+  document.getElementById("ch-breath").appendChild(svg);
+})();
+
+/* ---------- physical: play dHR strip ---------- */
+(function(){
+  const W=460,H=260,m={l:48,r:12,t:16,b:30};
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Heart rate during play above rest, by condition"});
+  const P=DATA.phys; const vals=P.map(p=>p.d_hr_play); const lo=Math.floor(Math.min(...vals)/5)*5-2, hi=Math.ceil(Math.max(...vals)/5)*5+2;
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, Y=v=>m.t+ih-(v-lo)/(hi-lo)*ih, X=i=>m.l+(i+0.5)/4*iw;
+  niceTicks(lo,hi,6).forEach(t=>{ el("line",{x1:m.l,x2:m.l+iw,y1:Y(t),y2:Y(t),style:t===0?"stroke:var(--axis)":"stroke:var(--grid)"},svg); txt(svg,m.l-6,Y(t)+3.5,(t>0?"+":"")+t,"tick","end"); });
+  txt(svg,12,m.t+ih/2,"Δ HR in play, bpm","tick","middle",{transform:`rotate(-90 12 ${m.t+ih/2})`});
+  COND.forEach((c,i)=>{
+    const rs=P.filter(p=>p.cond===c); const mean=rs.reduce((a,b)=>a+b.d_hr_play,0)/rs.length;
+    txt(svg,X(i),H-8,c,"tick","middle");
+    el("line",{x1:X(i)-26,x2:X(i)+26,y1:Y(mean),y2:Y(mean),style:"stroke:var(--ink)","stroke-width":2,"stroke-linecap":"round"},svg);
+    rs.forEach((r,j)=>{ const c2=el("circle",{cx:X(i)+((j*29)%9-4)*3.2,cy:Y(r.d_hr_play),r:4.5,style:`fill:${CV[c]};stroke:var(--surface)`,"stroke-width":2},svg); hover(c2,`<b>${r.name}</b> · ${c}<br>rest ${f(r.rest_hr)} → play ${f(r.play_hr)} bpm<br>Δ ${sg(r.d_hr_play)} bpm (vs typical rest ${sg(r.d_hr_play_trait)})`); });
+    txt(svg,X(i)+30,Y(mean)+3.5,sg(mean),"tick");
+  });
+  document.getElementById("ch-phys").appendChild(svg);
+})();
+
+/* ---------- forest plot ---------- */
+let mode="raw";
+function drawForest(){
+  legend("lg-forest",["Aim","Breathing","Physical"]);
+  const host=document.getElementById("ch-forest"); host.innerHTML="";
+  const F=DATA.forest; const lo0=mode==="raw"?Math.min(...F.map(r=>r.lo)):Math.min(...F.map(r=>r.adj_lo)); const hi0=mode==="raw"?Math.max(...F.map(r=>r.hi)):Math.max(...F.map(r=>r.adj_hi));
+  const lo=Math.floor(lo0/5)*5, hi=Math.ceil(hi0/5)*5;
+  const rowH=22, gapH=16, m={l:110,r:70,t:10,b:30};
+  const H=m.t+m.b+SCEN.length*(3*rowH+gapH); const W=900; const iw=W-m.l-m.r;
+  const X=v=>m.l+(v-lo)/(hi-lo)*iw;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Change in accuracy against control with confidence intervals"});
+  niceTicks(lo,hi,8).forEach(t=>{ el("line",{x1:X(t),x2:X(t),y1:m.t,y2:H-m.b,style:t===0?"stroke:var(--axis)":"stroke:var(--grid)","stroke-width":t===0?1.5:1},svg); txt(svg,X(t),H-m.b+16,(t>0?"+":"")+t,"tick","middle"); });
+  txt(svg,X(hi),H-4,"accuracy points vs Control →","tick","end");
+  let y=m.t;
+  SCEN.forEach(s=>{
+    txt(svg,8,y+rowH*1.5+4,s,"lab-strong");
+    ["Aim","Breathing","Physical"].forEach(c=>{
+      const r=F.find(q=>q.scenario===s&&q.cond===c); const cy=y+rowH/2;
+      const a=mode==="raw"?r.lo:r.adj_lo, b=mode==="raw"?r.hi:r.adj_hi, mu=mode==="raw"?r.mean:r.adj, p=mode==="raw"?r.p:r.adj_p;
+      el("line",{x1:X(a),x2:X(b),y1:cy,y2:cy,style:`stroke:${CV[c]}`,"stroke-width":2,"stroke-linecap":"round"},svg);
+      const d=el("circle",{cx:X(mu),cy,r:5,style:`fill:${CV[c]};stroke:var(--surface)`,"stroke-width":2},svg);
+      const hit=el("rect",{x:X(a)-6,y:cy-9,width:Math.max(12,X(b)-X(a)+12),height:18,fill:"transparent"},svg);
+      const html=`<b>${s} · ${c}</b><br>${mode==="raw"?"paired mean":"session-adjusted"} ${sg(mu)} pts<br>95% CI ${sg(a)} to ${sg(b)}<br>p ${fp(p)}${mode==="raw"?` · Holm ${fp(r.p_holm)} · BF₁₀ ${fbf(r.bf10)} · n ${r.n}`:""}`;
+      hover(hit,html); hover(d,html);
+      txt(svg,W-m.r+8,cy+4,sg(mu),"tick");
+      y+=rowH;
+    });
+    y+=gapH;
+  });
+  host.appendChild(svg);
+  document.getElementById("cap-forest").innerHTML = mode==="raw"
+   ? "Each preparation compared with the same person's Control sitting. <b>Every estimate is positive</b>, and in three of the four scenarios the size follows the session order: Physical (session 4) beats Breathing (mostly session 3), which beats Aim (mostly session 2). Only Physical on microadjust survives Holm correction (p = .040)."
+   : "The same contrasts from a mixed model that also includes a linear session trend. The intervals widen to ±5–15 points and every effect becomes indistinguishable from zero. That shows the design cannot separate the two explanations; it does not show the preparations are useless.";
+}
+document.getElementById("bt-raw").onclick=()=>{mode="raw";document.getElementById("bt-raw").setAttribute("aria-pressed","true");document.getElementById("bt-adj").setAttribute("aria-pressed","false");drawForest();};
+document.getElementById("bt-adj").onclick=()=>{mode="adj";document.getElementById("bt-adj").setAttribute("aria-pressed","true");document.getElementById("bt-raw").setAttribute("aria-pressed","false");drawForest();};
+drawForest();
+
+/* ---------- primary table ---------- */
+(function(){
+  document.getElementById("tb-primary").innerHTML=`<thead><tr><th>Scenario</th><th>Condition</th><th class="n">n</th><th class="n">Δ pts</th><th class="n">95% CI</th><th class="n">dz</th><th class="n">p</th><th class="n">p Holm</th><th class="n">BF₁₀</th><th class="n">adjusted Δ</th><th class="n">adj. p</th></tr></thead><tbody>`+
+  DATA.forest.map(r=>`<tr><td>${r.scenario}</td><td><span class="dot" style="background:${CV[r.cond]}"></span>${r.cond}</td><td class="n">${r.n}</td><td class="n">${sg(r.mean)}</td><td class="n">${sg(r.lo)} to ${sg(r.hi)}</td><td class="n">${f(r.dz,2)}</td><td class="n ${r.p<.05?"sig":""}">${fp(r.p)}</td><td class="n ${r.p_holm<.05?"sig":"muted"}">${fp(r.p_holm)}</td><td class="n">${fbf(r.bf10)}</td><td class="n">${sg(r.adj)}</td><td class="n muted">${fp(r.adj_p)}</td></tr>`).join("")+"</tbody>";
+})();
+
+/* ---------- hypothesis scorecard ---------- */
+(function(){
+  const lab={H_original:"Original (slide 6)",H_revised:"Revised (slide 11)"};
+  document.getElementById("tb-score").innerHTML=`<thead><tr><th>Prediction</th><th>Scenario</th><th>Predicted best</th><th>Who actually won (all)</th><th class="n">observed / n</th><th class="n">expected if practice only</th><th class="n">p</th><th class="n">held-out</th><th class="n">expected</th><th class="n">p</th></tr></thead><tbody>`+
+  DATA.score.map(r=>{ const won=Object.entries(r.best).sort((a,b)=>b[1]-a[1]).map(([c,k])=>`${c} ${k}`).join(", ");
+    return `<tr><td>${lab[r.h]}</td><td>${r.scenario}</td><td><span class="dot" style="background:${CV[r.pred]}"></span>${r.pred}</td><td class="muted">${won}</td><td class="n">${r.k} / ${r.n}</td><td class="n">${f(r.exp)}</td><td class="n ${r.p<.05?"sig":""}">${fp(r.p)}</td><td class="n">${r.k_new} / ${r.n_new}</td><td class="n">${f(r.exp_new)}</td><td class="n ${r.p_new<.05?"sig":""}">${fp(r.p_new)}</td></tr>`;}).join("")+"</tbody>";
+  const S=DATA.specificity;
+  document.getElementById("tb-spec").innerHTML=`<thead><tr><th>Condition vs Control</th><th class="n">gain on speed tasks (SD)</th><th class="n">gain on precision tasks (SD)</th><th class="n">speed − precision</th><th class="n">95% CI</th><th class="n">p</th><th class="n">BF₁₀</th></tr></thead><tbody>`+
+  ["Aim","Breathing","Physical"].map(c=>`<tr><td><span class="dot" style="background:${CV[c]}"></span>${c}</td><td class="n">${sg(S[c].speed,2)}</td><td class="n">${sg(S[c].prec,2)}</td><td class="n">${sg(S[c].diff,2)}</td><td class="n">${sg(S[c].lo,2)} to ${sg(S[c].hi,2)}</td><td class="n">${fp(S[c].p)}</td><td class="n">${fbf(S[c].bf10)}</td></tr>`).join("")+
+  `<tr><td>Physical − Breathing (the slide-6 interaction)</td><td class="n" colspan="2"></td><td class="n">+0.01</td><td class="n">−0.46 to +0.47</td><td class="n">.975</td><td class="n">0.32</td></tr></tbody>`;
+})();
+
+/* ---------- motor, decrement, coupling ---------- */
+(function(){
+  const nm={peak_angular_velocity_dps:"peak angular velocity (°/s)",aim_jitter_dps2:"aim jitter (°/s²)",time_to_first_hit_s:"time to first hit (s)",mouse_path_deg:"mouse path (°)",mouse_static_frame_pct:"static frames (%)"};
+  const claim={"gridshot|peak_angular_velocity_dps|Physical":"lower","gridshot|aim_jitter_dps2|Physical":"lower","flicks|peak_angular_velocity_dps|Physical":"lower","flicks|aim_jitter_dps2|Physical":"lower","flicks|time_to_first_hit_s|Physical":"lower","gridshot|peak_angular_velocity_dps|Breathing":"lower","gridshot|mouse_path_deg|Breathing":"shorter","gridshot|mouse_static_frame_pct|Breathing":"higher"};
+  const dp=m=>m==="time_to_first_hit_s"?3:m==="mouse_static_frame_pct"?1:0;
+  document.getElementById("tb-motor").innerHTML=`<thead><tr><th>Pilot claim</th><th>Scenario</th><th class="n">held-out Δ vs Control</th><th class="n">p</th><th class="n">people in pilot direction</th><th class="n">all 10, Δ</th><th class="n">p</th></tr></thead><tbody>`+
+  DATA.motor.map(r=>`<tr><td><span class="dot" style="background:${CV[r.cond]}"></span>${r.cond}: ${nm[r.metric]} ${claim[r.scenario+"|"+r.metric+"|"+r.cond]}</td><td>${r.scenario}</td><td class="n">${sg(r.mean,dp(r.metric))}</td><td class="n">${fp(r.p)}</td><td class="n">${r.agree} / ${r.n}</td><td class="n">${sg(r.mean_all,dp(r.metric))}</td><td class="n ${r.p_all<.05?"sig":""}">${fp(r.p_all)}</td></tr>`).join("")+"</tbody>";
+  const D=DATA.decrement;
+  document.getElementById("tb-dec").innerHTML=`<thead><tr><th>Scenario</th>${COND.map(c=>`<th class="n">${c}</th>`).join("")}<th class="n">Aim − Control</th><th class="n">p</th></tr></thead><tbody>`+
+  SCEN.map(s=>`<tr><td>${s}</td>${COND.map(c=>`<td class="n">${sg(D[s].dip[c])}</td>`).join("")}<td class="n">${sg(D[s].aim_vs_ctl)}</td><td class="n">${fp(D[s].aim_p)}</td></tr>`).join("")+
+  `</tbody><caption style="caption-side:bottom;text-align:left;padding:8px 12px;font-size:0.78rem;color:var(--ink-3)">Late − early accuracy, points. Positive = an early-run dip.</caption>`;
+  const C=DATA.coupling;
+  document.getElementById("tb-coup").innerHTML=`<thead><tr><th>Scenario</th><th class="n">+1 bpm above rest → accuracy</th><th class="n">p</th><th class="n">+1 ms RMSSD → accuracy</th><th class="n">p</th><th class="n">quadratic (per 10 bpm²)</th><th class="n">p</th></tr></thead><tbody>`+
+  SCEN.map(s=>`<tr><td>${s}</td><td class="n">${sg(C[s].hr_b,3)}</td><td class="n">${fp(C[s].hr_p)}</td><td class="n">${sg(C[s].rm_b,3)}</td><td class="n">${fp(C[s].rm_p)}</td><td class="n">${sg(C[s].quad,2)}</td><td class="n">${fp(C[s].quad_p)}</td></tr>`).join("")+"</tbody>";
+})();
+
+/* ---------- heatmap ---------- */
+(function(){
+  const people=DATA.people, cw=58, ch=26, m={l:96,t:44,r:8,b:8};
+  const cols=[]; SCEN.forEach(s=>["Aim","Breathing","Physical"].forEach(c=>cols.push([s,c])));
+  const W=m.l+cols.length*cw+m.r+ (SCEN.length-1)*8, H=m.t+people.length*ch+m.b;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"img","aria-label":"Per-person accuracy change heatmap"});
+  const lim=15;
+  let x=m.l;
+  cols.forEach(([s,c],j)=>{
+    if(j%3===0){ txt(svg,x+cw*1.5,14,s,"lab-strong","middle"); }
+    txt(svg,x+cw/2,34,c==="Breathing"?"Breath":c==="Physical"?"Phys":c,"tick","middle");
+    people.forEach((p,i)=>{
+      const v=DATA.delta[s][p]?.[c];
+      const y=m.t+i*ch;
+      let fill="var(--surface-2)", tcol="var(--ink-3)";
+      if(v!=null){ const t=Math.min(1,Math.abs(v)/lim); const pct=Math.round(t*100); fill=`color-mix(in oklab, ${v>=0?"var(--pos)":"var(--neg)"} ${pct}%, var(--mid))`; tcol= t>0.55 ? "#ffffff" : "var(--ink)"; }
+      const r=el("rect",{x:x+1,y:y+1,width:cw-2,height:ch-2,rx:2,style:`fill:${fill}`},svg);
+      const t=txt(svg,x+cw/2,y+ch/2+4,v==null?"n/a":sg(v),"tick","middle"); t.style.fill=tcol;
+      hover(r,`<b>${p}</b> · ${s}<br>${c} vs Control: ${v==null?"no sitting":sg(v)+" pts"}`);
+    });
+    x+=cw; if(j%3===2) x+=8;
+  });
+  people.forEach((p,i)=>txt(svg,m.l-10,m.t+i*ch+ch/2+4,p+(DATA.pilot.includes(p)?" (P)":""),"lab","end"));
+  document.getElementById("ch-heat").appendChild(svg);
+})();
+
+/* ---------- reliability & task correlation ---------- */
+(function(){
+  const R=DATA.rel; const ms=[["accuracy_pct","accuracy"],["kills_per_second","kills/s"],["angular_error_deg","ang. error"]];
+  document.getElementById("tb-rel").innerHTML=`<thead><tr><th>ICC(3,1) across 4 sittings</th>${ms.map(m=>`<th class="n">${m[1]}</th>`).join("")}</tr></thead><tbody>`+
+  SCEN.map(s=>`<tr><td>${s}</td>${ms.map(([k])=>{const v=R[s+"|"+k]; return `<td class="n ${v&&v.icc3>=0.6?"sig":v&&v.icc3<0.3?"muted":""}">${v?f(v.icc3,2):"–"}</td>`;}).join("")}</tr>`).join("")+"</tbody>";
+  const C=DATA.taskcorr;
+  document.getElementById("tb-corr").innerHTML=`<thead><tr><th>Spearman ρ, person means</th>${SCEN.map(s=>`<th class="n">${s.slice(0,5)}</th>`).join("")}</tr></thead><tbody>`+
+  SCEN.map(a=>`<tr><td>${a}</td>${SCEN.map(b=>`<td class="n ${a!==b&&C[a][b]>=0.8?"sig":a===b?"muted":""}">${a===b?"–":f(C[a][b],2)}</td>`).join("")}</tr>`).join("")+"</tbody>";
+})();
+</script>

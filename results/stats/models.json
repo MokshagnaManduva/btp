@@ -1,0 +1,1344 @@
+{
+ "quality": [
+  {
+   "scenario": "gridshot",
+   "model": "acc",
+   "label": "accuracy",
+   "icc3": 0.19882,
+   "icc2": 0.15069,
+   "sem_pct": 4.90525,
+   "eligible": false,
+   "rank": 6.0,
+   "chosen": false
+  },
+  {
+   "scenario": "gridshot",
+   "model": "kps",
+   "label": "kills/s",
+   "icc3": 0.53401,
+   "icc2": 0.43904,
+   "sem_pct": 6.8802,
+   "eligible": false,
+   "rank": 1.0,
+   "chosen": false
+  },
+  {
+   "scenario": "gridshot",
+   "model": "game_style",
+   "label": "game-style",
+   "icc3": 0.50663,
+   "icc2": 0.39417,
+   "sem_pct": 9.02297,
+   "eligible": true,
+   "rank": 2.0,
+   "chosen": true
+  },
+  {
+   "scenario": "gridshot",
+   "model": "weighted",
+   "label": "weighted (designed)",
+   "icc3": 0.40313,
+   "icc2": 0.31241,
+   "sem_pct": 4.30607,
+   "eligible": true,
+   "rank": 4.0,
+   "chosen": false
+  },
+  {
+   "scenario": "gridshot",
+   "model": "equal",
+   "label": "equal-weight",
+   "icc3": 0.15248,
+   "icc2": 0.11693,
+   "sem_pct": 3.45805,
+   "eligible": true,
+   "rank": 7.0,
+   "chosen": false
+  },
+  {
+   "scenario": "gridshot",
+   "model": "pca",
+   "label": "data-weighted (PCA)",
+   "icc3": 0.49183,
+   "icc2": 0.3816,
+   "sem_pct": 4.64868,
+   "eligible": true,
+   "rank": 3.0,
+   "chosen": false
+  },
+  {
+   "scenario": "gridshot",
+   "model": "zcomp",
+   "label": "z-composite",
+   "icc3": 0.0699,
+   "icc2": 0.05121,
+   "sem_pct": null,
+   "eligible": true,
+   "rank": 8.0,
+   "chosen": false
+  },
+  {
+   "scenario": "gridshot",
+   "model": "fitts",
+   "label": "Fitts throughput",
+   "icc3": 0.33884,
+   "icc2": 0.31522,
+   "sem_pct": 7.71339,
+   "eligible": true,
+   "rank": 5.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "acc",
+   "label": "accuracy",
+   "icc3": 0.17885,
+   "icc2": 0.12751,
+   "sem_pct": 5.28928,
+   "eligible": false,
+   "rank": 9.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "kps",
+   "label": "kills/s",
+   "icc3": 0.66862,
+   "icc2": 0.57214,
+   "sem_pct": 4.97207,
+   "eligible": false,
+   "rank": 1.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "inv_ttfh",
+   "label": "speed of first hit",
+   "icc3": 0.66279,
+   "icc2": 0.6204,
+   "sem_pct": 5.78494,
+   "eligible": false,
+   "rank": 2.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "game_style",
+   "label": "game-style",
+   "icc3": 0.46502,
+   "icc2": 0.30969,
+   "sem_pct": 7.05847,
+   "eligible": true,
+   "rank": 4.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "weighted",
+   "label": "weighted (designed)",
+   "icc3": 0.35488,
+   "icc2": 0.22851,
+   "sem_pct": 2.82358,
+   "eligible": true,
+   "rank": 6.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "equal",
+   "label": "equal-weight",
+   "icc3": 0.28753,
+   "icc2": 0.21716,
+   "sem_pct": 2.95728,
+   "eligible": true,
+   "rank": 7.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "pca",
+   "label": "data-weighted (PCA)",
+   "icc3": 0.40173,
+   "icc2": 0.40028,
+   "sem_pct": 4.91371,
+   "eligible": true,
+   "rank": 5.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "zcomp",
+   "label": "z-composite",
+   "icc3": 0.24596,
+   "icc2": 0.17647,
+   "sem_pct": null,
+   "eligible": true,
+   "rank": 8.0,
+   "chosen": false
+  },
+  {
+   "scenario": "flicks",
+   "model": "fitts",
+   "label": "Fitts throughput",
+   "icc3": 0.46558,
+   "icc2": 0.4146,
+   "sem_pct": 16.09637,
+   "eligible": true,
+   "rank": 3.0,
+   "chosen": true
+  },
+  {
+   "scenario": "microadjust",
+   "model": "acc",
+   "label": "accuracy",
+   "icc3": 0.43084,
+   "icc2": 0.34887,
+   "sem_pct": 3.95554,
+   "eligible": false,
+   "rank": 4.0,
+   "chosen": false
+  },
+  {
+   "scenario": "microadjust",
+   "model": "kps",
+   "label": "kills/s",
+   "icc3": 0.54466,
+   "icc2": 0.49444,
+   "sem_pct": 5.40304,
+   "eligible": false,
+   "rank": 1.0,
+   "chosen": false
+  },
+  {
+   "scenario": "microadjust",
+   "model": "game_style",
+   "label": "game-style",
+   "icc3": 0.49715,
+   "icc2": 0.40928,
+   "sem_pct": 7.7979,
+   "eligible": true,
+   "rank": 3.0,
+   "chosen": false
+  },
+  {
+   "scenario": "microadjust",
+   "model": "weighted",
+   "label": "weighted (designed)",
+   "icc3": 0.25553,
+   "icc2": 0.22104,
+   "sem_pct": 3.15887,
+   "eligible": true,
+   "rank": 6.0,
+   "chosen": false
+  },
+  {
+   "scenario": "microadjust",
+   "model": "equal",
+   "label": "equal-weight",
+   "icc3": 0.24346,
+   "icc2": 0.21559,
+   "sem_pct": 3.2087,
+   "eligible": true,
+   "rank": 7.0,
+   "chosen": false
+  },
+  {
+   "scenario": "microadjust",
+   "model": "pca",
+   "label": "data-weighted (PCA)",
+   "icc3": 0.51063,
+   "icc2": 0.42242,
+   "sem_pct": 3.97045,
+   "eligible": true,
+   "rank": 2.0,
+   "chosen": true
+  },
+  {
+   "scenario": "microadjust",
+   "model": "zcomp",
+   "label": "z-composite",
+   "icc3": 0.2376,
+   "icc2": 0.20691,
+   "sem_pct": null,
+   "eligible": true,
+   "rank": 8.0,
+   "chosen": false
+  },
+  {
+   "scenario": "microadjust",
+   "model": "fitts",
+   "label": "Fitts throughput",
+   "icc3": 0.42667,
+   "icc2": 0.43089,
+   "sem_pct": 7.82624,
+   "eligible": true,
+   "rank": 5.0,
+   "chosen": false
+  },
+  {
+   "scenario": "tracking",
+   "model": "acc",
+   "label": "accuracy",
+   "icc3": 0.7196,
+   "icc2": 0.68367,
+   "sem_pct": 14.10189,
+   "eligible": true,
+   "rank": 2.0,
+   "chosen": false
+  },
+  {
+   "scenario": "tracking",
+   "model": "tot",
+   "label": "time on target",
+   "icc3": 0.74713,
+   "icc2": 0.68863,
+   "sem_pct": 12.8244,
+   "eligible": true,
+   "rank": 1.0,
+   "chosen": true
+  },
+  {
+   "scenario": "tracking",
+   "model": "inv_err",
+   "label": "closeness (1/error)",
+   "icc3": 0.4594,
+   "icc2": 0.41597,
+   "sem_pct": 9.7022,
+   "eligible": false,
+   "rank": 5.0,
+   "chosen": false
+  },
+  {
+   "scenario": "tracking",
+   "model": "weighted",
+   "label": "weighted (designed)",
+   "icc3": 0.51598,
+   "icc2": 0.46859,
+   "sem_pct": 11.85158,
+   "eligible": true,
+   "rank": 4.0,
+   "chosen": false
+  },
+  {
+   "scenario": "tracking",
+   "model": "equal",
+   "label": "equal-weight",
+   "icc3": 0.14676,
+   "icc2": 0.13718,
+   "sem_pct": 15.83669,
+   "eligible": true,
+   "rank": 7.0,
+   "chosen": false
+  },
+  {
+   "scenario": "tracking",
+   "model": "pca",
+   "label": "data-weighted (PCA)",
+   "icc3": 0.67665,
+   "icc2": 0.62894,
+   "sem_pct": 10.9564,
+   "eligible": true,
+   "rank": 3.0,
+   "chosen": false
+  },
+  {
+   "scenario": "tracking",
+   "model": "zcomp",
+   "label": "z-composite",
+   "icc3": 0.44714,
+   "icc2": 0.39877,
+   "sem_pct": null,
+   "eligible": true,
+   "rank": 6.0,
+   "chosen": false
+  }
+ ],
+ "chosen": {
+  "gridshot": "game_style",
+  "flicks": "fitts",
+  "microadjust": "pca",
+  "tracking": "tot"
+ },
+ "best": {
+  "gridshot": {
+   "model": "game_style",
+   "label": "game-style",
+   "effects": {
+    "Aim": {
+     "n": 10,
+     "mean": 16.51869,
+     "ci_lo": 2.29268,
+     "ci_hi": 30.74469,
+     "dz": 0.83064,
+     "p": 0.02751,
+     "p_wilcoxon": 0.03711,
+     "p_holm": 0.14467,
+     "bf10": 2.78785,
+     "n_pos": 8,
+     "n_neg": 2,
+     "mixed_pct": 14.91655,
+     "mixed_p": 0.00046
+    },
+    "Breathing": {
+     "n": 10,
+     "mean": 15.93398,
+     "ci_lo": 4.67635,
+     "ci_hi": 27.19161,
+     "dz": 1.01251,
+     "p": 0.0108,
+     "p_wilcoxon": 0.01953,
+     "p_holm": 0.09719,
+     "bf10": 5.82903,
+     "n_pos": 8,
+     "n_neg": 2,
+     "mixed_pct": 14.95638,
+     "mixed_p": 0.00044
+    },
+    "Physical": {
+     "n": 9,
+     "mean": 20.22754,
+     "ci_lo": 11.46264,
+     "ci_hi": 28.99244,
+     "dz": 1.77392,
+     "p": 0.00071,
+     "p_wilcoxon": 0.00391,
+     "p_holm": 0.00851,
+     "bf10": 54.62642,
+     "n_pos": 9,
+     "n_neg": 0,
+     "mixed_pct": 19.45505,
+     "mixed_p": 1e-05
+    }
+   },
+   "between_preps": {
+    "friedman_p": 0.71653,
+    "best_counts": {
+     "Aim": 4,
+     "Breathing": 1,
+     "Physical": 4
+    },
+    "pairs": {
+     "Breathing vs Aim": {
+      "n": 9,
+      "mean": 0.28623,
+      "sd": 10.67127,
+      "ci_lo": -7.91643,
+      "ci_hi": 8.4889,
+      "boot_lo": -6.13678,
+      "boot_hi": 6.95897,
+      "dz": 0.02682,
+      "t": 0.08047,
+      "p": 0.93784,
+      "p_wilcoxon": 1.0,
+      "bf10": 0.32252,
+      "n_pos": 4,
+      "n_neg": 5
+     },
+     "Physical vs Aim": {
+      "n": 9,
+      "mean": 4.04544,
+      "sd": 17.52964,
+      "ci_lo": -9.42904,
+      "ci_hi": 17.51991,
+      "boot_lo": -6.73755,
+      "boot_hi": 15.25725,
+      "dz": 0.23078,
+      "t": 0.69233,
+      "p": 0.50832,
+      "p_wilcoxon": 0.57031,
+      "bf10": 0.39267,
+      "n_pos": 4,
+      "n_neg": 5
+     },
+     "Physical vs Breathing": {
+      "n": 9,
+      "mean": 3.7592,
+      "sd": 12.67609,
+      "ci_lo": -5.9845,
+      "ci_hi": 13.50291,
+      "boot_lo": -4.20275,
+      "boot_hi": 11.23332,
+      "dz": 0.29656,
+      "t": 0.88968,
+      "p": 0.3996,
+      "p_wilcoxon": 0.42578,
+      "bf10": 0.44443,
+      "n_pos": 6,
+      "n_neg": 3
+     }
+    }
+   },
+   "per_person": {
+    "P07": {
+     "Aim": 30.98134,
+     "Breathing": 25.97518,
+     "Physical": 10.12658
+    },
+    "P05": {
+     "Aim": 1.63453,
+     "Breathing": 20.41174,
+     "Physical": 25.23262
+    },
+    "P08": {
+     "Aim": 11.59766,
+     "Breathing": 11.91439,
+     "Physical": 27.18689
+    },
+    "P10": {
+     "Aim": 33.1109,
+     "Breathing": 41.25624,
+     "Physical": 27.62392
+    },
+    "P09": {
+     "Aim": 19.54792,
+     "Breathing": 11.12476,
+     "Physical": null
+    },
+    "P04": {
+     "Aim": -3.87889,
+     "Breathing": -5.26232,
+     "Physical": 6.13328
+    },
+    "P03": {
+     "Aim": 46.96728,
+     "Breathing": 31.34608,
+     "Physical": 40.92571
+    },
+    "P02": {
+     "Aim": -18.39381,
+     "Breathing": -7.18477,
+     "Physical": 14.69289
+    },
+    "P06": {
+     "Aim": 31.85564,
+     "Breathing": 24.97887,
+     "Physical": 22.09559
+    },
+    "P11": {
+     "Aim": 11.76428,
+     "Breathing": 4.77964,
+     "Physical": 8.03039
+    }
+   }
+  },
+  "flicks": {
+   "model": "fitts",
+   "label": "Fitts throughput",
+   "effects": {
+    "Aim": {
+     "n": 10,
+     "mean": 7.85054,
+     "ci_lo": -8.67889,
+     "ci_hi": 24.37998,
+     "dz": 0.33975,
+     "p": 0.3106,
+     "p_wilcoxon": 0.23242,
+     "p_holm": 0.62121,
+     "bf10": 0.49335,
+     "n_pos": 8,
+     "n_neg": 2,
+     "mixed_pct": 4.96807,
+     "mixed_p": 0.54537
+    },
+    "Breathing": {
+     "n": 10,
+     "mean": 5.55357,
+     "ci_lo": -10.51246,
+     "ci_hi": 21.6196,
+     "dz": 0.24728,
+     "p": 0.45432,
+     "p_wilcoxon": 0.375,
+     "p_holm": 0.62121,
+     "bf10": 0.39867,
+     "n_pos": 8,
+     "n_neg": 2,
+     "mixed_pct": 3.08698,
+     "mixed_p": 0.70455
+    },
+    "Physical": {
+     "n": 9,
+     "mean": 23.58024,
+     "ci_lo": 3.71651,
+     "ci_hi": 43.44397,
+     "dz": 0.91249,
+     "p": 0.02555,
+     "p_wilcoxon": 0.02734,
+     "p_holm": 0.14467,
+     "bf10": 3.04701,
+     "n_pos": 8,
+     "n_neg": 1,
+     "mixed_pct": 20.76003,
+     "mixed_p": 0.02288
+    }
+   },
+   "between_preps": {
+    "friedman_p": 0.1211,
+    "best_counts": {
+     "Aim": 2,
+     "Breathing": 0,
+     "Physical": 7
+    },
+    "pairs": {
+     "Breathing vs Aim": {
+      "n": 9,
+      "mean": -1.27299,
+      "sd": 27.97203,
+      "ci_lo": -22.7742,
+      "ci_hi": 20.22821,
+      "boot_lo": -19.38907,
+      "boot_hi": 15.79552,
+      "dz": -0.04551,
+      "t": -0.13653,
+      "p": 0.89478,
+      "p_wilcoxon": 0.91016,
+      "bf10": 0.3242,
+      "n_pos": 4,
+      "n_neg": 5
+     },
+     "Physical vs Aim": {
+      "n": 9,
+      "mean": 16.28455,
+      "sd": 39.8695,
+      "ci_lo": -14.36187,
+      "ci_hi": 46.93096,
+      "boot_lo": -8.44573,
+      "boot_hi": 40.59314,
+      "dz": 0.40845,
+      "t": 1.22534,
+      "p": 0.2553,
+      "p_wilcoxon": 0.16406,
+      "bf10": 0.57949,
+      "n_pos": 7,
+      "n_neg": 2
+     },
+     "Physical vs Breathing": {
+      "n": 9,
+      "mean": 17.55754,
+      "sd": 16.44477,
+      "ci_lo": 4.91697,
+      "ci_hi": 30.19811,
+      "boot_lo": 8.13301,
+      "boot_hi": 28.11433,
+      "dz": 1.06767,
+      "t": 3.203,
+      "p": 0.01256,
+      "p_wilcoxon": 0.01953,
+      "bf10": 5.30994,
+      "n_pos": 7,
+      "n_neg": 2
+     }
+    }
+   },
+   "per_person": {
+    "P07": {
+     "Aim": -14.09756,
+     "Breathing": 36.17495,
+     "Physical": 62.88453
+    },
+    "P05": {
+     "Aim": 23.41766,
+     "Breathing": 19.54925,
+     "Physical": 36.91111
+    },
+    "P08": {
+     "Aim": 31.73561,
+     "Breathing": 23.46859,
+     "Physical": 32.66156
+    },
+    "P10": {
+     "Aim": 30.74965,
+     "Breathing": -26.55676,
+     "Physical": -27.49989
+    },
+    "P09": {
+     "Aim": 12.84418,
+     "Breathing": 1.33139,
+     "Physical": null
+    },
+    "P04": {
+     "Aim": 14.65048,
+     "Breathing": 1.57925,
+     "Physical": 0.1355
+    },
+    "P03": {
+     "Aim": 10.12581,
+     "Breathing": 13.37637,
+     "Physical": 39.21578
+    },
+    "P02": {
+     "Aim": -46.02275,
+     "Breathing": -36.39758,
+     "Physical": 15.91212
+    },
+    "P06": {
+     "Aim": 5.62308,
+     "Breathing": 3.49155,
+     "Physical": 20.3643
+    },
+    "P11": {
+     "Aim": 9.47927,
+     "Breathing": 19.51869,
+     "Physical": 31.63716
+    }
+   }
+  },
+  "microadjust": {
+   "model": "pca",
+   "label": "data-weighted (PCA)",
+   "effects": {
+    "Aim": {
+     "n": 10,
+     "mean": 5.33127,
+     "ci_lo": 0.87629,
+     "ci_hi": 9.78625,
+     "dz": 0.85607,
+     "p": 0.02411,
+     "p_wilcoxon": 0.04883,
+     "p_holm": 0.14467,
+     "bf10": 3.08905,
+     "n_pos": 9,
+     "n_neg": 1,
+     "mixed_pct": 5.15816,
+     "mixed_p": 0.00198
+    },
+    "Breathing": {
+     "n": 10,
+     "mean": 4.70919,
+     "ci_lo": 1.16126,
+     "ci_hi": 8.25711,
+     "dz": 0.9495,
+     "p": 0.01489,
+     "p_wilcoxon": 0.03711,
+     "p_holm": 0.11915,
+     "bf10": 4.51273,
+     "n_pos": 9,
+     "n_neg": 1,
+     "mixed_pct": 4.60333,
+     "mixed_p": 0.00565
+    },
+    "Physical": {
+     "n": 9,
+     "mean": 7.414,
+     "ci_lo": 2.58512,
+     "ci_hi": 12.24287,
+     "dz": 1.18017,
+     "p": 0.00761,
+     "p_wilcoxon": 0.01172,
+     "p_holm": 0.08376,
+     "bf10": 7.8998,
+     "n_pos": 8,
+     "n_neg": 1,
+     "mixed_pct": 7.07538,
+     "mixed_p": 5e-05
+    }
+   },
+   "between_preps": {
+    "friedman_p": 0.64118,
+    "best_counts": {
+     "Aim": 3,
+     "Breathing": 1,
+     "Physical": 5
+    },
+    "pairs": {
+     "Breathing vs Aim": {
+      "n": 9,
+      "mean": -0.3899,
+      "sd": 4.7691,
+      "ci_lo": -4.05576,
+      "ci_hi": 3.27595,
+      "boot_lo": -3.29823,
+      "boot_hi": 2.56414,
+      "dz": -0.08176,
+      "t": -0.24527,
+      "p": 0.81242,
+      "p_wilcoxon": 0.73438,
+      "bf10": 0.33,
+      "n_pos": 5,
+      "n_neg": 4
+     },
+     "Physical vs Aim": {
+      "n": 9,
+      "mean": 2.16726,
+      "sd": 7.32973,
+      "ci_lo": -3.46687,
+      "ci_hi": 7.80139,
+      "boot_lo": -2.30839,
+      "boot_hi": 6.6233,
+      "dz": 0.29568,
+      "t": 0.88704,
+      "p": 0.40094,
+      "p_wilcoxon": 0.49609,
+      "bf10": 0.44362,
+      "n_pos": 6,
+      "n_neg": 3
+     },
+     "Physical vs Breathing": {
+      "n": 9,
+      "mean": 2.55716,
+      "sd": 5.06739,
+      "ci_lo": -1.33798,
+      "ci_hi": 6.4523,
+      "boot_lo": -0.3378,
+      "boot_hi": 5.93607,
+      "dz": 0.50463,
+      "t": 1.51389,
+      "p": 0.16851,
+      "p_wilcoxon": 0.30078,
+      "bf10": 0.76093,
+      "n_pos": 5,
+      "n_neg": 4
+     }
+    }
+   },
+   "per_person": {
+    "P07": {
+     "Aim": 7.1949,
+     "Breathing": 3.85544,
+     "Physical": 3.34843
+    },
+    "P05": {
+     "Aim": 6.97389,
+     "Breathing": 14.02908,
+     "Physical": 12.6354
+    },
+    "P08": {
+     "Aim": 13.80037,
+     "Breathing": 9.59455,
+     "Physical": 7.87427
+    },
+    "P10": {
+     "Aim": 6.05305,
+     "Breathing": 7.61741,
+     "Physical": 12.51012
+    },
+    "P09": {
+     "Aim": 6.09206,
+     "Breathing": 3.38035,
+     "Physical": null
+    },
+    "P04": {
+     "Aim": 0.60575,
+     "Breathing": 3.09187,
+     "Physical": 4.71025
+    },
+    "P03": {
+     "Aim": 7.84314,
+     "Breathing": 2.76932,
+     "Physical": 10.47189
+    },
+    "P02": {
+     "Aim": 2.52782,
+     "Breathing": 3.83329,
+     "Physical": 16.66662
+    },
+    "P06": {
+     "Aim": -8.83727,
+     "Breathing": -4.86732,
+     "Physical": -3.01716
+    },
+    "P11": {
+     "Aim": 11.05902,
+     "Breathing": 3.78789,
+     "Physical": 1.52616
+    }
+   }
+  },
+  "tracking": {
+   "model": "tot",
+   "label": "time on target",
+   "effects": {
+    "Aim": {
+     "n": 10,
+     "mean": 20.5993,
+     "ci_lo": 4.08782,
+     "ci_hi": 37.11077,
+     "dz": 0.89246,
+     "p": 0.01997,
+     "p_wilcoxon": 0.02734,
+     "p_holm": 0.13982,
+     "bf10": 3.57959,
+     "n_pos": 8,
+     "n_neg": 2,
+     "mixed_pct": 18.58674,
+     "mixed_p": 0.00102
+    },
+    "Breathing": {
+     "n": 10,
+     "mean": 13.63633,
+     "ci_lo": -2.90001,
+     "ci_hi": 30.17268,
+     "dz": 0.5899,
+     "p": 0.09499,
+     "p_wilcoxon": 0.10547,
+     "p_holm": 0.28496,
+     "bf10": 1.09535,
+     "n_pos": 7,
+     "n_neg": 3,
+     "mixed_pct": 11.44464,
+     "mixed_p": 0.03682
+    },
+    "Physical": {
+     "n": 9,
+     "mean": 25.6585,
+     "ci_lo": 8.45534,
+     "ci_hi": 42.86166,
+     "dz": 1.14647,
+     "p": 0.00883,
+     "p_wilcoxon": 0.01172,
+     "p_holm": 0.08832,
+     "bf10": 7.01857,
+     "n_pos": 8,
+     "n_neg": 1,
+     "mixed_pct": 23.49265,
+     "mixed_p": 9e-05
+    }
+   },
+   "between_preps": {
+    "friedman_p": 0.36788,
+    "best_counts": {
+     "Aim": 3,
+     "Breathing": 1,
+     "Physical": 5
+    },
+    "pairs": {
+     "Breathing vs Aim": {
+      "n": 9,
+      "mean": -8.06194,
+      "sd": 14.79561,
+      "ci_lo": -19.43486,
+      "ci_hi": 3.31097,
+      "boot_lo": -17.50336,
+      "boot_hi": 0.78036,
+      "dz": -0.54489,
+      "t": -1.63466,
+      "p": 0.14076,
+      "p_wilcoxon": 0.20312,
+      "bf10": 0.86093,
+      "n_pos": 3,
+      "n_neg": 6
+     },
+     "Physical vs Aim": {
+      "n": 9,
+      "mean": 3.9995,
+      "sd": 19.53112,
+      "ci_lo": -11.01345,
+      "ci_hi": 19.01244,
+      "boot_lo": -8.91698,
+      "boot_hi": 15.09941,
+      "dz": 0.20478,
+      "t": 0.61433,
+      "p": 0.55606,
+      "p_wilcoxon": 0.42578,
+      "bf10": 0.37673,
+      "n_pos": 6,
+      "n_neg": 3
+     },
+     "Physical vs Breathing": {
+      "n": 9,
+      "mean": 12.06144,
+      "sd": 19.77536,
+      "ci_lo": -3.13925,
+      "ci_hi": 27.26213,
+      "boot_lo": -0.75797,
+      "boot_hi": 23.84777,
+      "dz": 0.60992,
+      "t": 1.82977,
+      "p": 0.10467,
+      "p_wilcoxon": 0.12891,
+      "bf10": 1.06079,
+      "n_pos": 6,
+      "n_neg": 3
+     }
+    }
+   },
+   "per_person": {
+    "P07": {
+     "Aim": 62.27387,
+     "Breathing": 43.68814,
+     "Physical": 25.36801
+    },
+    "P05": {
+     "Aim": 39.60738,
+     "Breathing": 47.14135,
+     "Physical": 69.11596
+    },
+    "P08": {
+     "Aim": 30.82219,
+     "Breathing": -3.64396,
+     "Physical": 28.65276
+    },
+    "P10": {
+     "Aim": 13.91513,
+     "Breathing": -6.81072,
+     "Physical": 22.70153
+    },
+    "P09": {
+     "Aim": 11.0619,
+     "Breathing": 13.98974,
+     "Physical": null
+    },
+    "P04": {
+     "Aim": -8.42868,
+     "Breathing": 3.84782,
+     "Physical": -6.87762
+    },
+    "P03": {
+     "Aim": 38.06343,
+     "Breathing": 34.27538,
+     "Physical": 30.60113
+    },
+    "P02": {
+     "Aim": 12.13688,
+     "Breathing": 13.61897,
+     "Physical": 14.99121
+    },
+    "P06": {
+     "Aim": 21.11341,
+     "Breathing": 15.86285,
+     "Physical": 44.30197
+    },
+    "P11": {
+     "Aim": -14.57255,
+     "Breathing": -25.60623,
+     "Physical": 2.07157
+    }
+   }
+  }
+ },
+ "specificity": {
+  "Aim|gridshot": {
+   "n": 10,
+   "mean": 5.25831,
+   "sd": 16.87863,
+   "ci_lo": -6.81593,
+   "ci_hi": 17.33256,
+   "boot_lo": -4.69696,
+   "boot_hi": 15.05817,
+   "dz": 0.31154,
+   "t": 0.98517,
+   "p": 0.35028,
+   "p_wilcoxon": 0.32227,
+   "bf10": 0.45963,
+   "n_pos": 6,
+   "n_neg": 4
+  },
+  "Aim|flicks": {
+   "n": 10,
+   "mean": -6.29921,
+   "sd": 23.9723,
+   "ci_lo": -23.44796,
+   "ci_hi": 10.84955,
+   "boot_lo": -20.84329,
+   "boot_hi": 6.80502,
+   "dz": -0.26277,
+   "t": -0.83095,
+   "p": 0.42749,
+   "p_wilcoxon": 0.76953,
+   "bf10": 0.41154,
+   "n_pos": 6,
+   "n_neg": 4
+  },
+  "Aim|microadjust": {
+   "n": 10,
+   "mean": -9.65824,
+   "sd": 15.21564,
+   "ci_lo": -20.54285,
+   "ci_hi": 1.22638,
+   "boot_lo": -18.12044,
+   "boot_hi": -0.11449,
+   "dz": -0.63476,
+   "t": -2.00728,
+   "p": 0.07566,
+   "p_wilcoxon": 0.10547,
+   "bf10": 1.29351,
+   "n_pos": 2,
+   "n_neg": 8
+  },
+  "Aim|tracking": {
+   "n": 10,
+   "mean": 10.69913,
+   "sd": 23.88304,
+   "ci_lo": -6.38577,
+   "ci_hi": 27.78402,
+   "boot_lo": -2.708,
+   "boot_hi": 24.9237,
+   "dz": 0.44798,
+   "t": 1.41664,
+   "p": 0.19026,
+   "p_wilcoxon": 0.23242,
+   "bf10": 0.67412,
+   "n_pos": 6,
+   "n_neg": 4
+  },
+  "Breathing|gridshot": {
+   "n": 10,
+   "mean": 7.96762,
+   "sd": 17.12046,
+   "ci_lo": -4.27962,
+   "ci_hi": 20.21485,
+   "boot_lo": -0.70504,
+   "boot_hi": 19.3359,
+   "dz": 0.46539,
+   "t": 1.47168,
+   "p": 0.17519,
+   "p_wilcoxon": 0.27539,
+   "bf10": 0.71257,
+   "n_pos": 6,
+   "n_neg": 4
+  },
+  "Breathing|flicks": {
+   "n": 10,
+   "mean": -5.87293,
+   "sd": 21.73653,
+   "ci_lo": -21.42231,
+   "ci_hi": 9.67645,
+   "boot_lo": -19.00987,
+   "boot_hi": 6.74457,
+   "dz": -0.27019,
+   "t": -0.85441,
+   "p": 0.41504,
+   "p_wilcoxon": 0.625,
+   "bf10": 0.41809,
+   "n_pos": 4,
+   "n_neg": 6
+  },
+  "Breathing|microadjust": {
+   "n": 10,
+   "mean": -6.99877,
+   "sd": 14.67205,
+   "ci_lo": -17.49452,
+   "ci_hi": 3.49698,
+   "boot_lo": -15.80621,
+   "boot_hi": 1.45206,
+   "dz": -0.47701,
+   "t": -1.50845,
+   "p": 0.16571,
+   "p_wilcoxon": 0.23242,
+   "bf10": 0.74,
+   "n_pos": 4,
+   "n_neg": 6
+  },
+  "Breathing|tracking": {
+   "n": 10,
+   "mean": 4.90409,
+   "sd": 21.26724,
+   "ci_lo": -10.30958,
+   "ci_hi": 20.11775,
+   "boot_lo": -8.11497,
+   "boot_hi": 16.68637,
+   "dz": 0.23059,
+   "t": 0.7292,
+   "p": 0.48442,
+   "p_wilcoxon": 0.49219,
+   "bf10": 0.38599,
+   "n_pos": 7,
+   "n_neg": 3
+  },
+  "Physical|gridshot": {
+   "n": 9,
+   "mean": 1.34329,
+   "sd": 13.7591,
+   "ci_lo": -9.23288,
+   "ci_hi": 11.91947,
+   "boot_lo": -7.00179,
+   "boot_hi": 9.86044,
+   "dz": 0.09763,
+   "t": 0.29289,
+   "p": 0.77706,
+   "p_wilcoxon": 0.73438,
+   "bf10": 0.33362,
+   "n_pos": 5,
+   "n_neg": 4
+  },
+  "Physical|flicks": {
+   "n": 9,
+   "mean": 5.81356,
+   "sd": 26.41634,
+   "ci_lo": -14.49183,
+   "ci_hi": 26.11895,
+   "boot_lo": -10.82234,
+   "boot_hi": 21.45484,
+   "dz": 0.22007,
+   "t": 0.66022,
+   "p": 0.52766,
+   "p_wilcoxon": 0.30078,
+   "bf10": 0.38582,
+   "n_pos": 6,
+   "n_neg": 3
+  },
+  "Physical|microadjust": {
+   "n": 9,
+   "mean": -15.74143,
+   "sd": 15.79491,
+   "ci_lo": -27.88247,
+   "ci_hi": -3.60039,
+   "boot_lo": -25.18298,
+   "boot_hi": -5.70145,
+   "dz": -0.99661,
+   "t": -2.98984,
+   "p": 0.01734,
+   "p_wilcoxon": 0.05469,
+   "bf10": 4.11992,
+   "n_pos": 3,
+   "n_neg": 6
+  },
+  "Physical|tracking": {
+   "n": 9,
+   "mean": 8.58458,
+   "sd": 18.99549,
+   "ci_lo": -6.01665,
+   "ci_hi": 23.1858,
+   "boot_lo": -2.18223,
+   "boot_hi": 21.06322,
+   "dz": 0.45193,
+   "t": 1.35578,
+   "p": 0.2122,
+   "p_wilcoxon": 0.42578,
+   "bf10": 0.65258,
+   "n_pos": 5,
+   "n_neg": 4
+  }
+ },
+ "robustness": {
+  "gridshot|Aim": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 4,
+   "p_range": [
+    0.02516,
+    0.1616
+   ]
+  },
+  "gridshot|Breathing": {
+   "n_models": 6,
+   "n_positive": 5,
+   "n_p05": 5,
+   "p_range": [
+    0.01077,
+    0.7485
+   ]
+  },
+  "gridshot|Physical": {
+   "n_models": 6,
+   "n_positive": 5,
+   "n_p05": 5,
+   "p_range": [
+    0.00053,
+    0.70246
+   ]
+  },
+  "gridshot|top": {
+   "equal": "Physical",
+   "fitts": "Aim",
+   "game_style": "Physical",
+   "pca": "Physical",
+   "weighted": "Physical",
+   "zcomp": "Physical"
+  },
+  "flicks|Aim": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 2,
+   "p_range": [
+    0.0067,
+    0.83198
+   ]
+  },
+  "flicks|Breathing": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 4,
+   "p_range": [
+    0.01189,
+    0.45432
+   ]
+  },
+  "flicks|Physical": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 5,
+   "p_range": [
+    0.0018,
+    0.27229
+   ]
+  },
+  "flicks|top": {
+   "equal": "Physical",
+   "fitts": "Physical",
+   "game_style": "Physical",
+   "pca": "Breathing",
+   "weighted": "Physical",
+   "zcomp": "Physical"
+  },
+  "microadjust|Aim": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 4,
+   "p_range": [
+    0.02248,
+    0.08678
+   ]
+  },
+  "microadjust|Breathing": {
+   "n_models": 6,
+   "n_positive": 5,
+   "n_p05": 2,
+   "p_range": [
+    0.01323,
+    0.85666
+   ]
+  },
+  "microadjust|Physical": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 3,
+   "p_range": [
+    0.00665,
+    0.38977
+   ]
+  },
+  "microadjust|top": {
+   "equal": "Aim",
+   "fitts": "Aim",
+   "game_style": "Physical",
+   "pca": "Physical",
+   "weighted": "Physical",
+   "zcomp": "Physical"
+  },
+  "tracking|Aim": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 4,
+   "p_range": [
+    0.01997,
+    0.06786
+   ]
+  },
+  "tracking|Breathing": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 1,
+   "p_range": [
+    0.04634,
+    0.19746
+   ]
+  },
+  "tracking|Physical": {
+   "n_models": 6,
+   "n_positive": 6,
+   "n_p05": 5,
+   "p_range": [
+    0.00883,
+    0.14135
+   ]
+  },
+  "tracking|top": {
+   "acc": "Physical",
+   "equal": "Breathing",
+   "pca": "Physical",
+   "tot": "Physical",
+   "weighted": "Physical",
+   "zcomp": "Physical"
+  }
+ }
+}

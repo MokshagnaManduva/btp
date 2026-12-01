@@ -1,0 +1,13 @@
+scenario,cond,dz,n,n_for_80pct
+gridshot,Aim,0.1799,10,245
+gridshot,Breathing,0.8548,10,13
+gridshot,Physical,1.1435,9,9
+flicks,Aim,0.3803,10,57
+flicks,Breathing,0.7825,10,15
+flicks,Physical,0.9335,9,12
+microadjust,Aim,0.512,10,32
+microadjust,Breathing,1.0221,10,10
+microadjust,Physical,1.3748,9,7
+tracking,Aim,0.5483,10,29
+tracking,Breathing,0.3747,10,58
+tracking,Physical,0.8959,9,12
