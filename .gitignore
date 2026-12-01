@@ -69,12 +69,26 @@ desktop.ini
 *.bak
 
 # ---------------------------------------------------------------------------
+# Carries participants' names. The consent form promises that only participant
+# codes appear in anything published, and this repository is public. These
+# stay on the researcher's machine -- BACK THEM UP elsewhere, especially
+# study/sittings.csv, which nothing can reconstruct. `python stats/publish.py`
+# writes the pseudonymised copies that are committed, under results/.
+# ---------------------------------------------------------------------------
+study/sittings.csv
+study/valorant_ranks.csv
+study/notes.html
+study/make_deck.py
+study/*.pptx
+stats/out/
+findings/
+# Drafts and templates from other projects
+/*.pdf
+
+# ---------------------------------------------------------------------------
 # Deliberately NOT ignored:
 #
-#   study/sittings.csv   which warm-up condition was running, and when. It is
-#                        written by the launcher, cannot be derived from the
-#                        databases, and was destroyed once already. Small, and
-#                        exactly what version control is for.
+#   results/             the pseudonymised results, written by stats/publish.py.
 #
 #   docs/config-before-rewrite/   the config that produced the pilot data.
 # ---------------------------------------------------------------------------

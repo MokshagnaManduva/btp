@@ -27,7 +27,7 @@
    having.
 
    A resting baseline that is not actually resting now costs twice over: it
-   skews the comparison *and* it sets the wrong target. Pranjal's 2026-09-13
+   skews the comparison *and* it sets the wrong target. P04's 2026-09-13
    baseline read 107 bpm, which at this band puts the target above 155 -- a
    vigorous session for a reason that has nothing to do with the protocol. If
    the resting number looks wrong, settle them and re-take it rather than
